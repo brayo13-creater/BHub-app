@@ -88,6 +88,20 @@ There is no public administrator registration. Students cannot create or promote
 </section>
 </main>
 
+<script>
+window.show = function(id) {
+  document.querySelectorAll('main > section').forEach(section => {
+    section.classList.add('hidden');
+  });
+
+  const target = document.getElementById(id);
+
+  if (target) {
+    target.classList.remove('hidden');
+  }
+};
+</script>
+
 <script type="module">
 import {initializeApp}
 from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
