@@ -8,20 +8,19 @@
 <title>BHub Academic App</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#f3f7f4;color:#18352a}
-header{background:#087443;color:white;padding:22px;text-align:center}
-header h1{margin:0;font-size:28px}
-header p{margin:7px 0 0}
-main{max-width:650px;margin:auto;padding:16px}
-.card{background:white;padding:20px;margin:15px 0;border-radius:14px;box-shadow:0 2px 10px #00000010}
+body{margin:0;font-family:Arial,sans-serif;background:#f1f6f2;color:#173c2b}
+header{background:#087443;color:white;text-align:center;padding:22px}
+header h1{margin:0;font-size:30px}
+main{max-width:600px;margin:auto;padding:16px}
+.card{background:white;border-radius:16px;padding:22px;margin:16px 0;box-shadow:0 3px 15px #0001}
 h2{color:#087443}
-button{background:#087443;color:white;border:0;padding:13px 17px;border-radius:8px;font-size:15px;cursor:pointer;margin:5px 3px}
-input,select{width:100%;padding:13px;margin:8px 0;border:1px solid #ccd8d0;border-radius:8px;font-size:16px}
-.small{color:#687a70;font-size:13px}
-.hidden{display:none}
-.result{padding:12px;background:#edf7ef;border-radius:8px;margin-top:12px}
-nav{display:flex;gap:8px;flex-wrap:wrap}
-nav button{flex:1}
+button{background:#087443;color:white;border:0;padding:14px;border-radius:9px;font-weight:bold;width:100%;margin:7px 0;cursor:pointer}
+input{width:100%;padding:14px;border:1px solid #cbd8ce;border-radius:9px;margin:8px 0;font-size:16px}
+.hidden{display:none!important}
+.lock{width:65px;height:65px;border-radius:20px;background:#087443;color:white;display:grid;place-items:center;font-size:32px;margin:auto}
+.small{font-size:13px;color:#68776d}
+.notice{padding:13px;background:#fff4d9;border-radius:9px;font-size:13px}
+.result{padding:13px;background:#e9f5ec;border-radius:9px;margin-top:12px}
 </style>
 </head>
 <body>
@@ -29,117 +28,113 @@ nav button{flex:1}
 <h1>BHUB</h1>
 <p>Academic Learning Platform</p>
 </header>
-<main>
-<div class="card" id="welcome">
-<h2>Welcome to BHub</h2>
-<p>Access your academic learning resources.</p>
-<button onclick="show('student')">Student Portal</button>
-<button onclick="show('admin')">Administrator Portal</button>
-</div>
 
-<section id="student" class="hidden">
-<div class="card">
+<main>
+<section id="home" class="card">
+<h2>Welcome to BHub</h2>
+<p>Choose your portal to continue.</p>
+<button onclick="show('student')">Student Portal</button>
+<button onclick="show('adminLogin')">🔒 Administrator Login</button>
+<p class="small">Administrator access is restricted to authorized accounts.</p>
+</section>
+
+<section id="student" class="card hidden">
 <h2>Student Portal</h2>
-<nav>
-<button onclick="show('student')">Home</button>
-<button onclick="show('subscription')">Subscription</button>
-<button onclick="show('welcome')">Sign out</button>
-</nav>
+<button onclick="show('subscription')">My Subscription</button>
 <h3>Learning Resources</h3>
 <p>Lecture Notes</p>
 <p>Past Examination Papers</p>
 <p>Study Quizzes</p>
 <p>Online Examinations</p>
-<p class="small">Student authentication and academic content will be connected to Firebase.</p>
-<button onclick="show('subscription')">Manage Subscription</button>
-</div>
+<button onclick="show('home')">Sign out</button>
+<p class="small">Student authentication and academic content are awaiting Firebase integration.</p>
 </section>
 
-<section id="subscription" class="hidden">
-<div class="card">
-<h2>Student Subscription</h2>
+<section id="subscription" class="card hidden">
+<h2>My Subscription</h2>
 <h1>UGX 5,000</h1>
-<p>Access validity: Five months after activation.</p>
+<p>Five months of access.</p>
 <label>Enter Voucher Code</label>
-<input id="voucherInput" placeholder="Enter your voucher code">
-<button onclick="redeem()">Activate Subscription</button>
-<div id="studentResult" class="result hidden"></div>
+<input id="voucher" placeholder="Enter voucher code">
+<button onclick="alert('Voucher verification is not connected yet.')">Activate Subscription</button>
 <button onclick="show('student')">Back</button>
-<p class="small">Demonstration only. Real voucher verification is not connected yet.</p>
-</div>
 </section>
 
-<section id="admin" class="hidden">
-<div class="card">
-<h2>Administrator Portal</h2>
-<nav>
-<button onclick="show('admin')">Dashboard</button>
-<button onclick="show('welcome')">Sign out</button>
-</nav>
-<h3>Generate Voucher</h3>
-<input id="voucherCount" type="number" min="1" max="20" value="1" placeholder="Number of vouchers">
-<button onclick="generate()">Generate Voucher(s)</button>
-<div id="generated"></div>
-<h3>Voucher Records</h3>
-<div id="records"></div>
-<p class="small">This is a local demonstration. It is not a secure administrator system.</p>
+<section id="adminLogin" class="card hidden">
+<div class="lock">🔒</div>
+<h2 style="text-align:center">Secure Admin Login</h2>
+<p class="small" style="text-align:center">AUTHORIZED ADMINISTRATORS ONLY</p>
+<label>Administrator Email</label>
+<input id="adminEmail" type="email" placeholder="Enter administrator email" autocomplete="username">
+<label>Password</label>
+<input id="adminPassword" type="password" placeholder="Enter password" autocomplete="current-password">
+<button onclick="adminLogin()">SECURE ADMIN LOGIN</button>
+<div id="loginMessage" class="result hidden"></div>
+<div class="notice">
+There is no public administrator registration. Students cannot create or promote administrator accounts.
 </div>
+<button onclick="show('home')">Back to Home</button>
+</section>
+
+<section id="admin" class="card hidden">
+<h2>🔒 BHub Admin Dashboard</h2>
+<p>Authorized administrator session.</p>
+<button onclick="show('home')">Sign out</button>
+<p>Academic structure management</p>
+<p>Learning resource management</p>
+<p>Voucher management</p>
+<p>Administrator management</p>
+<p class="small">Dashboard functions require secure backend connections before use.</p>
 </section>
 </main>
 
-<script>
-function show(id){
-document.querySelectorAll('main > section, #welcome').forEach(x=>x.classList.add('hidden'));
-document.getElementById(id).classList.remove('hidden');
-if(id==='admin') render();
-}
-function getVouchers(){
-return JSON.parse(localStorage.getItem('bhub_vouchers')||'[]');
-}
-function saveVouchers(data){
-localStorage.setItem('bhub_vouchers',JSON.stringify(data));
-}
-function generate(){
-let count=Math.min(20,Math.max(1,Number(document.getElementById('voucherCount').value)||1));
-let data=getVouchers();
-let made=[];
-for(let i=0;i<count;i++){
-let code='BHUB-'+Math.random().toString(36).substring(2,10).toUpperCase();
-data.push({code:code,status:'Unused',created:new Date().toISOString()});
-made.push(code);
-}
-saveVouchers(data);
-document.getElementById('generated').innerHTML=
-'<div class="result"><b>Generated demonstration codes:</b><br>'+made.join('<br>')+'</div>';
-render();
-}
-function redeem(){
-let code=document.getElementById('voucherInput').value.trim().toUpperCase();
-let data=getVouchers();
-let item=data.find(v=>v.code===code);
-let box=document.getElementById('studentResult');
-box.classList.remove('hidden');
-if(!item){
-box.textContent='Voucher not found. Please check the code.';
-return;
-}
-if(item.status!=='Unused'){
-box.textContent='This voucher has already been used.';
-return;
-}
-item.status='Redeemed';
-item.activated=new Date().toISOString();
-item.expires=new Date(Date.now()+5*30*24*60*60*1000).toISOString();
-saveVouchers(data);
-box.textContent='Demonstration activation successful. Expiry: '+new Date(item.expires).toLocaleDateString();
-}
-function render(){
-let data=getVouchers();
-document.getElementById('records').innerHTML=data.length?
-data.map(v=>'<div class="result"><b>'+v.code+'</b> — '+v.status+'</div>').join(''):
-'<p>No demonstration vouchers generated.</p>';
-}
+<script type="module">
+import {initializeApp}
+from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
+import {getAuth,signInWithEmailAndPassword,signOut}
+from "https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
+
+const firebaseConfig = {
+ apiKey: "REPLACE_WITH_FIREBASE_API_KEY",
+ authDomain: "bhub-c27ab.firebaseapp.com",
+ projectId: "bhub-c27ab",
+ storageBucket: "REPLACE_WITH_FIREBASE_STORAGE_BUCKET",
+ messagingSenderId: "REPLACE_WITH_SENDER_ID",
+ appId: "REPLACE_WITH_APP_ID"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+
+window.show = function(id){
+ document.querySelectorAll('main > section').forEach(s=>s.classList.add('hidden'));
+ document.getElementById(id).classList.remove('hidden');
+};
+
+window.adminLogin = async function(){
+ const email=document.getElementById('adminEmail').value.trim();
+ const password=document.getElementById('adminPassword').value;
+ const box=document.getElementById('loginMessage');
+ box.classList.remove('hidden');
+ if(!email || !password){
+  box.textContent='Enter your email and password.';
+  return;
+ }
+ box.textContent='Verifying administrator account...';
+ try{
+  const credential=await signInWithEmailAndPassword(auth,email,password);
+  const token=await credential.user.getIdTokenResult(true);
+  if(token.claims.admin !== true){
+   await signOut(auth);
+   box.textContent='Access denied. This account has not been granted trusted administrator authorization.';
+   return;
+  }
+  box.textContent='Administrator authorization verified.';
+  show('admin');
+ }catch(error){
+  box.textContent='Login failed. Check your credentials and Firebase configuration.';
+ }
+};
 </script>
 </body>
 </html>
-
