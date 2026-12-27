@@ -117,30 +117,58 @@ window.show = function(id){
  document.getElementById(id).classList.remove('hidden');
 };
 
+
 window.adminLogin = async function(){
- const email=document.getElementById('adminEmail').value.trim();
- const password=document.getElementById('adminPassword').value;
- const box=document.getElementById('loginMessage');
+ const email = document.getElementById('adminEmail').value.trim();
+ const password = document.getElementById('adminPassword').value;
+ const box = document.getElementById('loginMessage');
+
  box.classList.remove('hidden');
+
  if(!email || !password){
-  box.textContent='Enter your email and password.';
+  box.textContent = 'Enter your email and password.';
   return;
  }
- box.textContent='Verifying administrator account...';
- try{
-  const credential=await signInWithEmailAndPassword(auth,email,password);
-  const token=await credential.user.getIdTokenResult(true);
-  if(token.claims.admin !== true){
+
+ box.textContent = 'Verifying administrator account...';
+
+ let user = null;
+
+ try {
+  const credential = await signInWithEmailAndPassword(auth, email, password);
+  user = credential.user;
+
+  const adminRef = doc(db, 'admins', user.uid);
+  const adminSnap = await getDoc(adminRef);
+
+  if(!adminSnap.exists()){
    await signOut(auth);
-   box.textContent='Access denied. This account has not been granted trusted administrator authorization.';
+   box.textContent = 'Access denied. Administrator record not found.';
    return;
   }
-  box.textContent='Administrator authorization verified.';
+
+  const adminData = adminSnap.data();
+
+  if(
+   adminData.email !== user.email ||
+   adminData.role !== 'super_admin' ||
+   adminData.active !== true
+  ){
+   await signOut(auth);
+   box.textContent = 'Access denied. Administrator permissions are invalid.';
+   return;
+  }
+
+  box.textContent = 'Administrator authorization verified.';
   show('admin');
- }catch(error){
-  box.textContent='Login failed. Check your credentials and Firebase configuration.';
+
+ } catch(error) {
+  if(user){
+   await signOut(auth).catch(()=>{});
+  }
+
+  console.error(error);
+  box.textContent = 'Verification failed: ' + error.code;
  }
 };
-</script>
-</body>
-</html>
+
