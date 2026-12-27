@@ -110,6 +110,7 @@ const firebaseConfig = {
 
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
+  const db = getFirestore (app);
 
 window.show = function(id){
  document.querySelectorAll('main > section').forEach(s=>s.classList.add('hidden'));
