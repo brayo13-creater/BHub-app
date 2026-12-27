@@ -1,1 +1,145 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#087443">
+<title>BHub Academic App</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f3f7f4;color:#18352a}
+header{background:#087443;color:white;padding:22px;text-align:center}
+header h1{margin:0;font-size:28px}
+header p{margin:7px 0 0}
+main{max-width:650px;margin:auto;padding:16px}
+.card{background:white;padding:20px;margin:15px 0;border-radius:14px;box-shadow:0 2px 10px #00000010}
+h2{color:#087443}
+button{background:#087443;color:white;border:0;padding:13px 17px;border-radius:8px;font-size:15px;cursor:pointer;margin:5px 3px}
+input,select{width:100%;padding:13px;margin:8px 0;border:1px solid #ccd8d0;border-radius:8px;font-size:16px}
+.small{color:#687a70;font-size:13px}
+.hidden{display:none}
+.result{padding:12px;background:#edf7ef;border-radius:8px;margin-top:12px}
+nav{display:flex;gap:8px;flex-wrap:wrap}
+nav button{flex:1}
+</style>
+</head>
+<body>
+<header>
+<h1>BHUB</h1>
+<p>Academic Learning Platform</p>
+</header>
+<main>
+<div class="card" id="welcome">
+<h2>Welcome to BHub</h2>
+<p>Access your academic learning resources.</p>
+<button onclick="show('student')">Student Portal</button>
+<button onclick="show('admin')">Administrator Portal</button>
+</div>
+
+<section id="student" class="hidden">
+<div class="card">
+<h2>Student Portal</h2>
+<nav>
+<button onclick="show('student')">Home</button>
+<button onclick="show('subscription')">Subscription</button>
+<button onclick="show('welcome')">Sign out</button>
+</nav>
+<h3>Learning Resources</h3>
+<p>Lecture Notes</p>
+<p>Past Examination Papers</p>
+<p>Study Quizzes</p>
+<p>Online Examinations</p>
+<p class="small">Student authentication and academic content will be connected to Firebase.</p>
+<button onclick="show('subscription')">Manage Subscription</button>
+</div>
+</section>
+
+<section id="subscription" class="hidden">
+<div class="card">
+<h2>Student Subscription</h2>
+<h1>UGX 5,000</h1>
+<p>Access validity: Five months after activation.</p>
+<label>Enter Voucher Code</label>
+<input id="voucherInput" placeholder="Enter your voucher code">
+<button onclick="redeem()">Activate Subscription</button>
+<div id="studentResult" class="result hidden"></div>
+<button onclick="show('student')">Back</button>
+<p class="small">Demonstration only. Real voucher verification is not connected yet.</p>
+</div>
+</section>
+
+<section id="admin" class="hidden">
+<div class="card">
+<h2>Administrator Portal</h2>
+<nav>
+<button onclick="show('admin')">Dashboard</button>
+<button onclick="show('welcome')">Sign out</button>
+</nav>
+<h3>Generate Voucher</h3>
+<input id="voucherCount" type="number" min="1" max="20" value="1" placeholder="Number of vouchers">
+<button onclick="generate()">Generate Voucher(s)</button>
+<div id="generated"></div>
+<h3>Voucher Records</h3>
+<div id="records"></div>
+<p class="small">This is a local demonstration. It is not a secure administrator system.</p>
+</div>
+</section>
+</main>
+
+<script>
+function show(id){
+document.querySelectorAll('main > section, #welcome').forEach(x=>x.classList.add('hidden'));
+document.getElementById(id).classList.remove('hidden');
+if(id==='admin') render();
+}
+function getVouchers(){
+return JSON.parse(localStorage.getItem('bhub_vouchers')||'[]');
+}
+function saveVouchers(data){
+localStorage.setItem('bhub_vouchers',JSON.stringify(data));
+}
+function generate(){
+let count=Math.min(20,Math.max(1,Number(document.getElementById('voucherCount').value)||1));
+let data=getVouchers();
+let made=[];
+for(let i=0;i<count;i++){
+let code='BHUB-'+Math.random().toString(36).substring(2,10).toUpperCase();
+data.push({code:code,status:'Unused',created:new Date().toISOString()});
+made.push(code);
+}
+saveVouchers(data);
+document.getElementById('generated').innerHTML=
+'<div class="result"><b>Generated demonstration codes:</b><br>'+made.join('<br>')+'</div>';
+render();
+}
+function redeem(){
+let code=document.getElementById('voucherInput').value.trim().toUpperCase();
+let data=getVouchers();
+let item=data.find(v=>v.code===code);
+let box=document.getElementById('studentResult');
+box.classList.remove('hidden');
+if(!item){
+box.textContent='Voucher not found. Please check the code.';
+return;
+}
+if(item.status!=='Unused'){
+box.textContent='This voucher has already been used.';
+return;
+}
+item.status='Redeemed';
+item.activated=new Date().toISOString();
+item.expires=new Date(Date.now()+5*30*24*60*60*1000).toISOString();
+saveVouchers(data);
+box.textContent='Demonstration activation successful. Expiry: '+new Date(item.expires).toLocaleDateString();
+}
+function render(){
+let data=getVouchers();
+document.getElementById('records').innerHTML=data.length?
+data.map(v=>'<div class="result"><b>'+v.code+'</b> — '+v.status+'</div>').join(''):
+'<p>No demonstration vouchers generated.</p>';
+}
+</script>
+</body>
+</html>
+
