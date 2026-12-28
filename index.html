@@ -76,16 +76,57 @@ There is no public administrator registration. Students cannot create or promote
 <button onclick="show('home')">Back to Home</button>
 </section>
 
+
 <section id="admin" class="card hidden">
-<h2>🔒 BHub Admin Dashboard</h2>
-<p>Authorized administrator session.</p>
-<button onclick="show('home')">Sign out</button>
-<p>Academic structure management</p>
-<p>Learning resource management</p>
-<p>Voucher management</p>
-<p>Administrator management</p>
-<p class="small">Dashboard functions require secure backend connections before use.</p>
+  <h2>🔒 BHub Admin Dashboard</h2>
+  <p>KIU Western Campus Administration</p>
+
+  <button onclick="show('home')">Sign out</button>
+
+  <hr>
+
+  <h3>Academic Structure Management</h3>
+
+  <label>Programme Name</label>
+  <input id="programmeName"
+         type="text"
+         placeholder="e.g. Biomedical Science">
+
+  <label>Programme Code</label>
+  <input id="programmeCode"
+         type="text"
+         placeholder="e.g. BMS">
+
+  <button onclick="window.addProgramme()">
+    + Add Programme
+  </button>
+
+  <h3>Registered Programmes</h3>
+
+  <div id="programmeMessage" class="result hidden"></div>
+
+  <div id="programmeList">
+    <p class="small">Loading programmes will be available after connecting the database.</p>
+  </div>
+
+  <hr>
+
+  <h3>Other Management Sections</h3>
+  <button onclick="show('yearsManagement')">
+    Manage Years of Study
+  </button>
+
+  <button onclick="show('semestersManagement')">
+    Manage Semesters
+  </button>
+
+  <button onclick="show('coursesManagement')">
+    Manage Course Units
+  </button>
+
+  <button onclick="show('home')">Return Home</button>
 </section>
+
 </main>
 
 <script>
