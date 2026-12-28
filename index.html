@@ -125,6 +125,34 @@ There is no public administrator registration. Students cannot create or promote
   </button>
 
   <button onclick="show('home')">Return Home</button>
+  <section id="yearsManagement" class="card hidden">
+  <h2>Year of Study Management</h2>
+  <p>KIU Western Campus</p>
+
+  <label>Select Programme</label>
+  <select id="yearProgramme">
+    <option value="">Select Programme</option>
+  </select>
+
+  <label>Year of Study</label>
+  <select id="yearNumber">
+    <option value="Year 1">Year 1</option>
+    <option value="Year 2">Year 2</option>
+    <option value="Year 3">Year 3</option>
+    <option value="Year 4">Year 4</option>
+    <option value="Year 5">Year 5</option>
+    <option value="Year 6">Year 6</option>
+  </select>
+
+  <button onclick="window.addYear()">Add Year</button>
+
+  <div id="yearMessage" class="result hidden"></div>
+
+  <h3>Registered Years</h3>
+  <div id="yearList">No years loaded yet.</div>
+
+  <button onclick="show('admin')">Back to Dashboard</button>
+</section>
 </section>
 
 </main>
