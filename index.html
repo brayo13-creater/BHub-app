@@ -238,18 +238,18 @@ There is no public administrator registration. Students cannot create or promote
 
 <script>
 window.show = function(id) {
-  document.querySelectorAll('main > section').forEach(section => {
+  document.querySelectorAll('section').forEach(section => {
     section.classList.add('hidden');
   });
 
   const target = document.getElementById(id);
 
-if (target) {
-  target.classList.remove('hidden');
-  console.log('BHub opened section:', id);
-} else {
-  alert('BHub could not find section: ' + id);
-}
+  if (target) {
+    target.classList.remove('hidden');
+    console.log('BHub opened section:', id);
+  } else {
+    alert('BHub could not find section: ' + id);
+  }
 };
 </script>
 
