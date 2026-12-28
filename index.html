@@ -499,6 +499,162 @@ window.loadYears = async function() {
     list.textContent = 'Could not load years: ' + error.code;
   }
 };
+  window.loadSemesterProgrammes = async function() {
+  const select = document.getElementById('semesterProgramme');
+  select.replaceChildren();
+
+  const first = document.createElement('option');
+  first.value = '';
+  first.textContent = 'Select Programme';
+  select.appendChild(first);
+
+  try {
+    const snapshot = await getDocs(collection(db, 'programmes'));
+
+    snapshot.forEach(function(item) {
+      const data = item.data();
+
+      if (data.active === true) {
+        const option = document.createElement('option');
+        option.value = item.id;
+        option.textContent = data.name + ' (' + data.code + ')';
+        select.appendChild(option);
+      }
+    });
+  } catch (error) {
+    console.error(error);
+    document.getElementById('semesterMessage').textContent =
+      'Could not load programmes: ' + error.code;
+  }
+};
+
+window.loadSemesterYears = async function() {
+  const programmeId = document.getElementById('semesterProgramme').value;
+  const select = document.getElementById('semesterYear');
+
+  select.replaceChildren();
+
+  const first = document.createElement('option');
+  first.value = '';
+  first.textContent = 'Select Year';
+  select.appendChild(first);
+
+  document.getElementById('semesterList').textContent =
+    'Select a year to view its semesters.';
+
+  if (!programmeId) return;
+
+  try {
+    const snapshot = await getDocs(collection(db, 'years'));
+
+    snapshot.forEach(function(item) {
+      const data = item.data();
+
+      if (data.programmeId === programmeId && data.active === true) {
+        const option = document.createElement('option');
+        option.value = item.id;
+        option.textContent = data.name;
+        select.appendChild(option);
+      }
+    });
+  } catch (error) {
+    console.error(error);
+    document.getElementById('semesterMessage').textContent =
+      'Could not load years: ' + error.code;
+  }
+};
+
+window.addSemester = async function() {
+  const programmeId = document.getElementById('semesterProgramme').value;
+  const yearId = document.getElementById('semesterYear').value;
+  const semesterName = document.getElementById('semesterNumber').value;
+  const box = document.getElementById('semesterMessage');
+
+  box.classList.remove('hidden');
+
+  if (!programmeId || !yearId) {
+    box.textContent = 'Select both a programme and a year.';
+    return;
+  }
+
+  if (!auth.currentUser) {
+    box.textContent = 'Administrator login required.';
+    return;
+  }
+
+  box.textContent = 'Saving semester...';
+
+  try {
+    const snapshot = await getDocs(collection(db, 'semesters'));
+
+    const duplicate = snapshot.docs.some(function(item) {
+      const data = item.data();
+      return data.programmeId === programmeId &&
+             data.yearId === yearId &&
+             data.name === semesterName;
+    });
+
+    if (duplicate) {
+      box.textContent = 'This semester already exists for that year.';
+      return;
+    }
+
+    await addDoc(collection(db, 'semesters'), {
+      programmeId: programmeId,
+      yearId: yearId,
+      name: semesterName,
+      active: true,
+      createdAt: new Date().toISOString()
+    });
+
+    box.textContent = semesterName + ' saved successfully.';
+    await window.loadSemesters();
+
+  } catch (error) {
+    console.error(error);
+    box.textContent = 'Could not save semester: ' + error.code;
+  }
+};
+
+window.loadSemesters = async function() {
+  const list = document.getElementById('semesterList');
+  const programmeId = document.getElementById('semesterProgramme').value;
+  const yearId = document.getElementById('semesterYear').value;
+
+  list.textContent = 'Loading semesters...';
+
+  if (!programmeId || !yearId) {
+    list.textContent = 'Select a programme and year.';
+    return;
+  }
+
+  try {
+    const snapshot = await getDocs(collection(db, 'semesters'));
+    list.replaceChildren();
+
+    let found = false;
+
+    snapshot.forEach(function(item) {
+      const data = item.data();
+
+      if (data.programmeId === programmeId &&
+          data.yearId === yearId &&
+          data.active === true) {
+        found = true;
+        const entry = document.createElement('p');
+        entry.textContent = data.name;
+        list.appendChild(entry);
+      }
+    });
+
+    if (!found) {
+      list.textContent = 'No semesters registered for this year yet.';
+    }
+  } catch (error) {
+    console.error(error);
+    list.textContent = 'Could not load semesters: ' + error.code;
+  }
+};
   
 </script>
 </body>
