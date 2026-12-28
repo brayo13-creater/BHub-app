@@ -169,6 +169,11 @@ box.textContent =
   " | Active: " + adminData.active +
   " | Login: " + user.email;
 
+box.textContent =
+  "Email match: " + (adminData.email === user.email) +
+  " | Role match: " + (adminData.role === 'super_admin') +
+  " | Active match: " + (adminData.active === true);
+
 return;
   if(
    adminData.email !== user.email ||
