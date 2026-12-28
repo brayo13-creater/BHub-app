@@ -219,6 +219,7 @@ if(
 
 box.textContent = 'Administrator authorization verified.';
 show('admin');
+window.loadProgrammes();
   if(
    adminData.email !== user.email ||
    adminData.role !== 'super_admin' ||
