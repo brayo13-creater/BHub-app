@@ -706,7 +706,228 @@ window.loadSemesters = async function() {
     list.textContent = 'Could not load semesters: ' + error.code;
   }
 };
-  
+  // LOAD PROGRAMMES FOR COURSE UNIT MANAGEMENT
+window.loadCourseProgrammes = async function() {
+  const select = document.getElementById('courseProgramme');
+  select.replaceChildren();
+
+  const first = document.createElement('option');
+  first.value = '';
+  first.textContent = 'Select Programme';
+  select.appendChild(first);
+
+  try {
+    const snapshot = await getDocs(collection(db, 'programmes'));
+
+    snapshot.forEach(function(item) {
+      const data = item.data();
+
+      if (data.active === true) {
+        const option = document.createElement('option');
+        option.value = item.id;
+        option.textContent = data.name + ' (' + data.code + ')';
+        select.appendChild(option);
+      }
+    });
+  } catch (error) {
+    console.error(error);
+    document.getElementById('courseMessage').textContent =
+      'Could not load programmes: ' + error.code;
+  }
+};
+
+
+// LOAD YEARS
+window.loadCourseYears = async function() {
+  const programmeId =
+    document.getElementById('courseProgramme').value;
+
+  const select = document.getElementById('courseYear');
+  select.replaceChildren();
+
+  const first = document.createElement('option');
+  first.value = '';
+  first.textContent = 'Select Year';
+  select.appendChild(first);
+
+  document.getElementById('courseSemester').innerHTML =
+    '<option value="">Select Semester</option>';
+
+  document.getElementById('courseUnitList').textContent =
+    'Select a year and semester.';
+
+  if (!programmeId) return;
+
+  try {
+    const snapshot = await getDocs(collection(db, 'years'));
+
+    snapshot.forEach(function(item) {
+      const data = item.data();
+
+      if (data.programmeId === programmeId &&
+          data.active === true) {
+        const option = document.createElement('option');
+        option.value = item.id;
+        option.textContent = data.name;
+        select.appendChild(option);
+      }
+    });
+  } catch (error) {
+    console.error(error);
+    document.getElementById('courseMessage').textContent =
+      'Could not load years: ' + error.code;
+  }
+};
+
+
+// LOAD SEMESTERS
+window.loadCourseSemesters = async function() {
+  const programmeId =
+    document.getElementById('courseProgramme').value;
+
+  const yearId =
+    document.getElementById('courseYear').value;
+
+  const select = document.getElementById('courseSemester');
+  select.replaceChildren();
+
+  const first = document.createElement('option');
+  first.value = '';
+  first.textContent = 'Select Semester';
+  select.appendChild(first);
+
+  document.getElementById('courseUnitList').textContent =
+    'Select a semester.';
+
+  if (!programmeId || !yearId) return;
+
+  try {
+    const snapshot = await getDocs(collection(db, 'semesters'));
+
+    snapshot.forEach(function(item) {
+      const data = item.data();
+
+      if (data.programmeId === programmeId &&
+          data.yearId === yearId &&
+          data.active === true) {
+        const option = document.createElement('option');
+        option.value = item.id;
+        option.textContent = data.name;
+        select.appendChild(option);
+      }
+    });
+  } catch (error) {
+    console.error(error);
+    document.getElementById('courseMessage').textContent =
+      'Could not load semesters: ' + error.code;
+  }
+};
+
+
+// ADD COURSE UNIT
+window.addCourseUnit = async function() {
+  const programmeId =
+    document.getElementById('courseProgramme').value;
+
+  const yearId =
+    document.getElementById('courseYear').value;
+
+  const semesterId =
+    document.getElementById('courseSemester').value;
+
+  const name =
+    document.getElementById('courseUnitName').value.trim();
+
+  const code =
+    document.getElementById('courseUnitCode').value.trim();
+
+  const message = document.getElementById('courseMessage');
+
+  if (!programmeId || !yearId || !semesterId || !name || !code) {
+    message.textContent = 'Please complete all fields.';
+    message.classList.remove('hidden');
+    return;
+  }
+
+  try {
+    await addDoc(collection(db, 'course_units'), {
+      programmeId: programmeId,
+      yearId: yearId,
+      semesterId: semesterId,
+      name: name,
+      code: code,
+      active: true,
+      createdAt: new Date().toISOString()
+    });
+
+    message.textContent = 'Course unit added successfully.';
+    message.classList.remove('hidden');
+
+    document.getElementById('courseUnitName').value = '';
+    document.getElementById('courseUnitCode').value = '';
+
+    await window.loadCourseUnits();
+
+  } catch (error) {
+    console.error(error);
+    message.textContent =
+      'Could not add course unit: ' + error.code;
+    message.classList.remove('hidden');
+  }
+};
+
+
+// DISPLAY COURSE UNITS
+window.loadCourseUnits = async function() {
+  const programmeId =
+    document.getElementById('courseProgramme').value;
+
+  const yearId =
+    document.getElementById('courseYear').value;
+
+  const semesterId =
+    document.getElementById('courseSemester').value;
+
+  const list = document.getElementById('courseUnitList');
+  list.textContent = 'Loading course units...';
+
+  if (!programmeId || !yearId || !semesterId) {
+    list.textContent = 'Select programme, year and semester.';
+    return;
+  }
+
+  try {
+    const snapshot = await getDocs(collection(db, 'course_units'));
+
+    list.replaceChildren();
+
+    let count = 0;
+
+    snapshot.forEach(function(item) {
+      const data = item.data();
+
+      if (data.programmeId === programmeId &&
+          data.yearId === yearId &&
+          data.semesterId === semesterId &&
+          data.active === true) {
+
+        const entry = document.createElement('p');
+        entry.textContent = data.code + ' - ' + data.name;
+        list.appendChild(entry);
+        count++;
+      }
+    });
+
+    if (count === 0) {
+      list.textContent = 'No course units registered yet.';
+    }
+
+  } catch (error) {
+    console.error(error);
+    list.textContent =
+      'Could not load course units: ' + error.code;
+  }
+};
 </script>
 </body>
 </html>
