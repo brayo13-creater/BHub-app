@@ -163,12 +163,18 @@ window.adminLogin = async function(){
 
   const adminData = adminSnap.data();
 
-box.textContent =
-  "Email match: " + (adminData.email === user.email) +
-  " | Role match: " + (adminData.role === 'super_admin') +
-  " | Active match: " + (adminData.active === true);
+if(
+  adminData.email !== user.email ||
+  adminData.role !== 'super_admin' ||
+  adminData.active !== true
+){
+  await signOut(auth);
+  box.textContent = 'Access denied. Administrator permissions are invalid.';
+  return;
+}
 
-return;
+box.textContent = 'Administrator authorization verified.';
+show('admin');
   if(
    adminData.email !== user.email ||
    adminData.role !== 'super_admin' ||
