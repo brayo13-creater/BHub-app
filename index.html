@@ -165,9 +165,12 @@ window.show = function(id) {
 
   const target = document.getElementById(id);
 
-  if (target) {
-    target.classList.remove('hidden');
-  }
+if (target) {
+  target.classList.remove('hidden');
+  console.log('BHub opened section:', id);
+} else {
+  alert('BHub could not find section: ' + id);
+}
 };
 </script>
 
