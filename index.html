@@ -189,6 +189,54 @@ There is no public administrator registration. Students cannot create or promote
 
   <button onclick="show('admin')">Back to Dashboard</button>
   </section>
+  
+<section id="courseUnitsManagement" class="card hidden">
+  <h2>Course Unit Management</h2>
+  <p>KIU Western Campus</p>
+
+  <label>Select Programme</label>
+  <select id="courseProgramme"
+          onchange="window.loadCourseYears()">
+    <option value="">Select Programme</option>
+  </select>
+
+  <label>Select Year</label>
+  <select id="courseYear"
+          onchange="window.loadCourseSemesters()">
+    <option value="">Select Year</option>
+  </select>
+
+  <label>Select Semester</label>
+  <select id="courseSemester">
+    <option value="">Select Semester</option>
+  </select>
+
+  <label>Course Unit Name</label>
+  <input id="courseUnitName"
+         type="text"
+         placeholder="Enter course unit name">
+
+  <label>Course Unit Code</label>
+  <input id="courseUnitCode"
+         type="text"
+         placeholder="Enter course unit code">
+
+  <button onclick="window.addCourseUnit()">
+    Add Course Unit
+  </button>
+
+  <div id="courseMessage" class="result hidden"></div>
+
+  <h3>Registered Course Units</h3>
+  <div id="courseUnitList">
+    Select programme, year and semester.
+  </div>
+
+  <button onclick="show('admin')">
+    Back to Dashboard
+  </button>
+</section>
+
 
 </main>
 
