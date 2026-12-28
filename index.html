@@ -836,6 +836,53 @@ window.addCourseUnit = async function() {
     message.textContent = 'Could not save course unit: ' + error.code;
   }
 };
+  // DISPLAY COURSE UNITS
+window.loadCourseUnits = async function() {
+  const programmeId = document.getElementById('courseProgramme').value;
+  const yearId = document.getElementById('courseYear').value;
+  const semesterId = document.getElementById('courseSemester').value;
+
+  const list = document.getElementById('courseUnitList');
+
+  if (!programmeId || !yearId || !semesterId) {
+    list.textContent = 'Select programme, year and semester.';
+    return;
+  }
+
+  list.textContent = 'Loading course units...';
+
+  try {
+    const snapshot = await getDocs(collection(db, 'course_units'));
+
+    list.replaceChildren();
+
+    let count = 0;
+
+    snapshot.forEach(item => {
+      const data = item.data();
+
+      if (
+        data.programmeId === programmeId &&
+        data.yearId === yearId &&
+        data.semesterId === semesterId &&
+        data.active === true
+      ) {
+        const entry = document.createElement('p');
+        entry.textContent = data.code + ' - ' + data.name;
+        list.appendChild(entry);
+        count++;
+      }
+    });
+
+    if (count === 0) {
+      list.textContent = 'No course units registered yet.';
+    }
+
+  } catch (error) {
+    console.error(error);
+    list.textContent = 'Could not load course units.';
+  }
+};
   // LOAD PROGRAMMES FOR COURSE UNIT MANAGEMENT
 window.loadCourseProgrammes = async function() {
   const select = document.getElementById('courseProgramme');
