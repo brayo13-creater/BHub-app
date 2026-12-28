@@ -162,7 +162,8 @@ window.adminLogin = async function(){
   }
 
   const adminData = adminSnap.data();
-
+console.log("ADMIN DATA:", adminData);
+console.log("LOGIN EMAIL:", user.email);
   if(
    adminData.email !== user.email ||
    adminData.role !== 'super_admin' ||
