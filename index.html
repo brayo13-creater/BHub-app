@@ -280,11 +280,6 @@ const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const db = getFirestore(app);
 
-window.show = function(id){
- document.querySelectorAll('main > section').forEach(s=>s.classList.add('hidden'));
- document.getElementById(id).classList.remove('hidden');
-};
-
 console.log("BHUB LOGIN SCRIPT LOADED");
 window.adminLogin = async function(){
  const email = document.getElementById('adminEmail').value.trim();
