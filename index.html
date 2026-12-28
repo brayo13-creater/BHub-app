@@ -725,6 +725,41 @@ window.loadCourseProgrammes = async function() {
     alert('Could not load programmes.');
   }
 };
+  // LOAD YEARS FOR COURSE UNIT MANAGEMENT
+window.loadCourseYears = async function() {
+  const programmeId = document.getElementById('courseProgramme').value;
+  const select = document.getElementById('courseYear');
+
+  select.replaceChildren(new Option('Select Year', ''));
+
+  document.getElementById('courseSemester').replaceChildren(
+    new Option('Select Semester', '')
+  );
+
+  document.getElementById('courseUnitList').textContent =
+    'Select programme, year and semester.';
+
+  if (!programmeId) return;
+
+  try {
+    const snapshot = await getDocs(collection(db, 'years'));
+
+    snapshot.forEach(item => {
+      const data = item.data();
+
+      if (data.programmeId === programmeId && data.active === true) {
+        const option = document.createElement('option');
+        option.value = item.id;
+        option.textContent = data.name;
+        select.appendChild(option);
+      }
+    });
+
+  } catch (error) {
+    console.error(error);
+    alert('Could not load years.');
+  }
+};
   // LOAD PROGRAMMES FOR COURSE UNIT MANAGEMENT
 window.loadCourseProgrammes = async function() {
   const select = document.getElementById('courseProgramme');
