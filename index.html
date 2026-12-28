@@ -796,6 +796,46 @@ window.loadCourseSemesters = async function() {
     alert('Could not load semesters.');
   }
 };
+  // ADD COURSE UNIT
+window.addCourseUnit = async function() {
+  const programmeId = document.getElementById('courseProgramme').value;
+  const yearId = document.getElementById('courseYear').value;
+  const semesterId = document.getElementById('courseSemester').value;
+
+  const name = document.getElementById('courseUnitName').value.trim();
+  const code = document.getElementById('courseUnitCode').value.trim().toUpperCase();
+
+  const message = document.getElementById('courseMessage');
+  message.classList.remove('hidden');
+
+  if (!programmeId || !yearId || !semesterId || !name || !code) {
+    message.textContent = 'Please complete all fields.';
+    return;
+  }
+
+  try {
+    await addDoc(collection(db, 'course_units'), {
+      programmeId: programmeId,
+      yearId: yearId,
+      semesterId: semesterId,
+      name: name,
+      code: code,
+      active: true,
+      createdAt: new Date().toISOString()
+    });
+
+    message.textContent = 'Course unit added successfully.';
+
+    document.getElementById('courseUnitName').value = '';
+    document.getElementById('courseUnitCode').value = '';
+
+    await window.loadCourseUnits();
+
+  } catch (error) {
+    console.error(error);
+    message.textContent = 'Could not save course unit: ' + error.code;
+  }
+};
   // LOAD PROGRAMMES FOR COURSE UNIT MANAGEMENT
 window.loadCourseProgrammes = async function() {
   const select = document.getElementById('courseProgramme');
