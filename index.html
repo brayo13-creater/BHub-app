@@ -241,6 +241,84 @@ show('admin');
   box.textContent = 'Verification failed: ' + error.code;
  }
 };
+  window.addProgramme = async function() {
+  const name = document.getElementById('programmeName').value.trim();
+  const code = document.getElementById('programmeCode').value.trim();
+  const box = document.getElementById('programmeMessage');
+
+  box.classList.remove('hidden');
+
+  if (!name || !code) {
+    box.textContent = 'Enter both programme name and code.';
+    return;
+  }
+
+  if (!auth.currentUser) {
+    box.textContent = 'Please log in as an administrator first.';
+    return;
+  }
+
+  box.textContent = 'Saving programme...';
+
+  try {
+    await addDoc(collection(db, 'programmes'), {
+      name: name,
+      code: code,
+      university: 'Kampala International University',
+      campus: 'Western Campus',
+      active: true,
+      createdAt: new Date().toISOString()
+    });
+
+    box.textContent = 'Programme saved successfully.';
+
+    document.getElementById('programmeName').value = '';
+    document.getElementById('programmeCode').value = '';
+
+    await window.loadProgrammes();
+
+  } catch (error) {
+    console.error(error);
+    box.textContent = 'Could not save programme: ' + error.code;
+  }
+};
+
+window.loadProgrammes = async function() {
+  const list = document.getElementById('programmeList');
+
+  if (!auth.currentUser) {
+    list.textContent = 'Administrator login required.';
+    return;
+  }
+
+  list.textContent = 'Loading programmes...';
+
+  try {
+    const snapshot = await getDocs(collection(db, 'programmes'));
+
+    list.replaceChildren();
+
+    if (snapshot.empty) {
+      list.textContent = 'No programmes have been added yet.';
+      return;
+    }
+
+    snapshot.forEach(function(item) {
+      const data = item.data();
+      const entry = document.createElement('p');
+
+      entry.textContent =
+        data.name + ' (' + data.code + ')' +
+        (data.active ? ' — Active' : ' — Inactive');
+
+      list.appendChild(entry);
+    });
+
+  } catch (error) {
+    console.error(error);
+    list.textContent = 'Could not load programmes: ' + error.code;
+  }
+};
   
 </script>
 </body>
