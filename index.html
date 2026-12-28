@@ -281,71 +281,60 @@ const auth = getAuth(app);
 const db = getFirestore(app);
 
 console.log("BHUB LOGIN SCRIPT LOADED");
-window.adminLogin = async function(){
- const email = document.getElementById('adminEmail').value.trim();
- const password = document.getElementById('adminPassword').value;
- const box = document.getElementById('loginMessage');
+window.adminLogin = async function() {
+  const email = document.getElementById('adminEmail').value.trim();
+  const password = document.getElementById('adminPassword').value;
+  const box = document.getElementById('loginMessage');
 
- box.classList.remove('hidden');
+  box.classList.remove('hidden');
 
- if(!email || !password){
-  box.textContent = 'Enter your email and password.';
-  return;
- }
-
- box.textContent = 'Verifying administrator account...';
-
- let user = null;
-
- try {
-  const credential = await signInWithEmailAndPassword(auth, email, password);
-  user = credential.user;
-
-  const adminRef = doc(db, 'admins', user.uid);
-  const adminSnap = await getDoc(adminRef);
-
-  if(!adminSnap.exists()){
-   await signOut(auth);
-   box.textContent = 'Access denied. Administrator record not found.';
-   return;
+  if (!email || !password) {
+    box.textContent = 'Enter your email and password.';
+    return;
   }
 
-  const adminData = adminSnap.data();
+  box.textContent = 'Verifying administrator account...';
 
-if(
-  adminData.email !== user.email ||
-  adminData.role !== 'super_admin' ||
-  adminData.active !== true
-){
-  await signOut(auth);
-  box.textContent = 'Access denied. Administrator permissions are invalid.';
-  return;
-}
+  let user = null;
 
-box.textContent = 'Administrator authorization verified.';
-show('admin');
-window.loadProgrammes();
-  if(
-   adminData.email !== user.email ||
-   adminData.role !== 'super_admin' ||
-   adminData.active !== true
-  ){
-   await signOut(auth);
-   box.textContent = 'Access denied. Administrator permissions are invalid.';
-   return;
+  try {
+    const credential = await signInWithEmailAndPassword(auth, email, password);
+    user = credential.user;
+
+    const adminRef = doc(db, 'admins', user.uid);
+    const adminSnap = await getDoc(adminRef);
+
+    if (!adminSnap.exists()) {
+      await signOut(auth);
+      box.textContent = 'Access denied. Administrator record not found.';
+      return;
+    }
+
+    const adminData = adminSnap.data();
+
+    if (
+      adminData.email !== user.email ||
+      adminData.role !== 'super_admin' ||
+      adminData.active !== true
+    ) {
+      await signOut(auth);
+      box.textContent = 'Access denied. Administrator permissions are invalid.';
+      return;
+    }
+
+    box.textContent = 'Administrator authorization verified.';
+    show('admin');
+    await window.loadProgrammes();
+
+  } catch (error) {
+    console.error(error);
+
+    if (user) {
+      await signOut(auth).catch(() => {});
+    }
+
+    box.textContent = 'Verification failed: ' + error.message;
   }
-
-  box.textContent = 'Administrator authorization verified.';
-  show('admin');
-
- } catch(error) {
-  if(user){
-   await signOut(auth).catch(()=>{});
-  }
-
-  console.error(error);
-  box.textContent = 'Verification failed: ' + error.code;
- }
 };
 
 
