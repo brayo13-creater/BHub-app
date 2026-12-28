@@ -705,6 +705,29 @@ window.loadSemesters = async function() {
   // LOAD PROGRAMMES FOR COURSE UNIT MANAGEMENT
 window.loadCourseProgrammes = async function() {
   const select = document.getElementById('courseProgramme');
+  select.replaceChildren(new Option('Select Programme', ''));
+
+  try {
+    const snapshot = await getDocs(collection(db, 'programmes'));
+
+    snapshot.forEach(item => {
+      const data = item.data();
+
+      if (data.active === true) {
+        const option = document.createElement('option');
+        option.value = item.id;
+        option.textContent = data.name + ' (' + data.code + ')';
+        select.appendChild(option);
+      }
+    });
+  } catch (error) {
+    console.error(error);
+    alert('Could not load programmes.');
+  }
+};
+  // LOAD PROGRAMMES FOR COURSE UNIT MANAGEMENT
+window.loadCourseProgrammes = async function() {
+  const select = document.getElementById('courseProgramme');
   select.replaceChildren();
 
   const first = document.createElement('option');
