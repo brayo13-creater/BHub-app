@@ -162,18 +162,13 @@ window.adminLogin = async function(){
   }
 
   const adminData = adminSnap.data();
-console.log("ADMIN DATA:", adminData);
-   box.textContent =
+
+box.textContent =
   "Email: " + adminData.email +
   " | Role: " + adminData.role +
   " | Active: " + adminData.active +
   " | Login: " + user.email;
-console.log("LOGIN EMAIL:", user.email);
-   box.textContent =
-  "Email: " + adminData.email +
-  " | Role: " + adminData.role +
-  " | Active: " + adminData.active +
-  " | Login: " + user.email;
+
 return;
   if(
    adminData.email !== user.email ||
