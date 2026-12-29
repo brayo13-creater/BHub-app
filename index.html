@@ -235,6 +235,61 @@ There is no public administrator registration. Students cannot create or promote
     Back to Dashboard
   </button>
 </section>
+  <section id="lectureNotesManagement" class="card hidden">
+
+  <h2>Lecture Notes Management</h2>
+  <p>Upload and manage lecture notes for BHub students.</p>
+
+  <label>Select Programme</label>
+  <select id="lectureProgramme">
+    <option value="">Select Programme</option>
+  </select>
+
+  <label>Select Year</label>
+  <select id="lectureYear">
+    <option value="">Select Year</option>
+  </select>
+
+  <label>Select Semester</label>
+  <select id="lectureSemester">
+    <option value="">Select Semester</option>
+  </select>
+
+  <label>Select Course Unit</label>
+  <select id="lectureCourseUnit">
+    <option value="">Select Course Unit</option>
+  </select>
+
+  <label>Lecture Note Title</label>
+  <input
+    type="text"
+    id="lectureTitle"
+    placeholder="Enter lecture note title"
+  >
+
+  <label>Select PDF Document</label>
+  <input
+    type="file"
+    id="lectureFile"
+    accept="application/pdf"
+  >
+
+  <button onclick="window.uploadLectureNote()">
+    Upload Lecture Note
+  </button>
+
+  <div id="lectureMessage" class="result hidden"></div>
+
+  <h3>Uploaded Lecture Notes</h3>
+  <div id="lectureNotesList">
+    No lecture notes loaded yet.
+  </div>
+
+  <button onclick="show('admin')">
+    Back to Dashboard
+  </button>
+
+  </section>
 
 
 </main>
@@ -268,7 +323,21 @@ collection,
 addDoc,
 getDocs
 } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
+import {
+  getFirestore,
+  doc,
+  getDoc,
+  collection,
+  addDoc,
+  getDocs
+} from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
 
+import {
+  getStorage,
+  ref,
+  uploadBytes,
+  getDownloadURL
+} from "https://www.gstatic.com/firebasejs/11.6.0/firebase-storage.js";
 const firebaseConfig = {
   apiKey: "AIzaSyAS4EfVCm3yZD_Zk8a58lRkWm_n17agGGc",
   authDomain: "bhub-c27ab.firebaseapp.com",
