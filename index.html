@@ -338,6 +338,31 @@ window.adminLogin = async function() {
 };
 
 
+  // LOAD PROGRAMMES FOR YEAR MANAGEMENT
+window.loadYearProgrammes = async function() {
+  const select = document.getElementById('yearProgramme');
+
+  select.replaceChildren();
+
+  const first = document.createElement('option');
+  first.value = '';
+  first.textContent = 'Select Programme';
+  select.appendChild(first);
+
+  try {
+    const snapshot = await getDocs(collection(db, 'programmes'));
+
+    snapshot.forEach(function(item) {
+      const data = item.data();
+
+      if (data.active === true) {
+        const option = document.createElement('option');
+        option.value = item.id;
+        option.textContent = data.name + ' (' + data.code + ')';
+        select.appendChild(option);
+      }
+    });
+
   } catch (error) {
     console.error(error);
     document.getElementById('yearMessage').textContent =
