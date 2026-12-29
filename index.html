@@ -369,7 +369,38 @@ window.loadYearProgrammes = async function() {
       'Could not load programmes: ' + error.code;
   }
 };
+// LOAD REGISTERED PROGRAMMES
+window.loadProgrammes = async function() {
+  const list = document.getElementById('programmeList');
+  list.textContent = 'Loading programmes...';
 
+  try {
+    const snapshot = await getDocs(collection(db, 'programmes'));
+
+    list.replaceChildren();
+
+    let count = 0;
+
+    snapshot.forEach(function(item) {
+      const data = item.data();
+
+      if (data.active === true) {
+        const entry = document.createElement('p');
+        entry.textContent = data.name + ' (' + data.code + ')';
+        list.appendChild(entry);
+        count++;
+      }
+    });
+
+    if (count === 0) {
+      list.textContent = 'No programmes registered yet.';
+    }
+
+  } catch (error) {
+    console.error(error);
+    list.textContent = 'Could not load programmes: ' + error.code;
+  }
+};
 window.addYear = async function() {
   const programmeId = document.getElementById('yearProgramme').value;
   const yearName = document.getElementById('yearNumber').value;
