@@ -490,15 +490,23 @@ window.loadYears = async function() {
 };
   window.loadSemesterProgrammes = async function() {
   const select = document.getElementById('semesterProgramme');
-  select.replaceChildren();
+  const message = document.getElementById('semesterMessage');
 
-  const first = document.createElement('option');
-  first.value = '';
-  first.textContent = 'Select Programme';
-  select.appendChild(first);
+  select.replaceChildren(
+    new Option('Loading programmes...', '')
+  );
+
+  message.classList.remove('hidden');
+  message.textContent = 'Loading programmes...';
 
   try {
     const snapshot = await getDocs(collection(db, 'programmes'));
+
+    select.replaceChildren(
+      new Option('Select Programme', '')
+    );
+
+    let count = 0;
 
     snapshot.forEach(function(item) {
       const data = item.data();
@@ -508,12 +516,20 @@ window.loadYears = async function() {
         option.value = item.id;
         option.textContent = data.name + ' (' + data.code + ')';
         select.appendChild(option);
+        count++;
       }
     });
+
+    message.textContent = count > 0
+      ? count + ' programme(s) loaded successfully.'
+      : 'No active programmes found.';
+
   } catch (error) {
     console.error(error);
-    document.getElementById('semesterMessage').textContent =
-      'Could not load programmes: ' + error.code;
+    select.replaceChildren(
+      new Option('Could not load programmes', '')
+    );
+    message.textContent = 'Error: ' + error.message;
   }
 };
 
