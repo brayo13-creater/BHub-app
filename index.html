@@ -534,38 +534,53 @@ window.loadYears = async function() {
 };
 
 window.loadSemesterYears = async function() {
-  const programmeId = document.getElementById('semesterProgramme').value;
+  const programmeId =
+    document.getElementById('semesterProgramme').value;
+
   const select = document.getElementById('semesterYear');
+  const message = document.getElementById('semesterMessage');
 
-  select.replaceChildren();
+  select.replaceChildren(
+    new Option('Loading years...', '')
+  );
 
-  const first = document.createElement('option');
-  first.value = '';
-  first.textContent = 'Select Year';
-  select.appendChild(first);
-
-  document.getElementById('semesterList').textContent =
-    'Select a year to view its semesters.';
-
-  if (!programmeId) return;
+  if (!programmeId) {
+    message.textContent = 'Please select a programme.';
+    return;
+  }
 
   try {
     const snapshot = await getDocs(collection(db, 'years'));
 
+    select.replaceChildren(
+      new Option('Select Year', '')
+    );
+
+    let total = 0;
+    let matched = 0;
+
     snapshot.forEach(function(item) {
       const data = item.data();
+      total++;
 
-      if (data.programmeId === programmeId && data.active === true) {
-        const option = document.createElement('option');
-        option.value = item.id;
-        option.textContent = data.name;
-        select.appendChild(option);
+      if (data.programmeId === programmeId) {
+        if (data.active === true) {
+          const option = document.createElement('option');
+          option.value = item.id;
+          option.textContent = data.name;
+          select.appendChild(option);
+          matched++;
+        }
       }
     });
+
+    message.textContent =
+      'Total years in database: ' + total +
+      '. Years matching this programme: ' + matched + '.';
+
   } catch (error) {
     console.error(error);
-    document.getElementById('semesterMessage').textContent =
-      'Could not load years: ' + error.code;
+    message.textContent = 'Error loading years: ' + error.message;
   }
 };
 
