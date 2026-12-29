@@ -272,17 +272,17 @@ There is no public administrator registration. Students cannot create or promote
   <p>Create and manage quizzes for BHub students.</p>
 
   <label>Select Programme</label>
-  <select id="quizProgramme">
+  <select id="quizProgramme" onchange="window.loadQuizYears()">
     <option value="">Select Programme</option>
   </select>
 
   <label>Select Year</label>
-  <select id="quizYear">
+  <select id="quizYear" onchange="window.loadQuizSemesters()">
     <option value="">Select Year</option>
   </select>
 
   <label>Select Semester</label>
-  <select id="quizSemester">
+  <select id="quizSemester" onchange="window.loadQuizCourseUnits()">
     <option value="">Select Semester</option>
   </select>
 
@@ -457,6 +457,43 @@ window.show = function(id) {
     console.log('BHub opened section:', id);
   } else {
     alert('BHub could not find section: ' + id);
+  }
+};
+  window.loadQuizYears = async function() {
+  const programmeId = document.getElementById('quizProgramme').value;
+  const select = document.getElementById('quizYear');
+
+  select.replaceChildren(
+    new Option('Select Year', '')
+  );
+
+  document.getElementById('quizSemester').replaceChildren(
+    new Option('Select Semester', '')
+  );
+
+  document.getElementById('quizCourseUnit').replaceChildren(
+    new Option('Select Course Unit', '')
+  );
+
+  if (!programmeId) return;
+
+  try {
+    const snapshot = await getDocs(collection(db, 'years'));
+
+    snapshot.forEach(item => {
+      const data = item.data();
+
+      if (data.programmeId === programmeId && data.active === true) {
+        const option = document.createElement('option');
+        option.value = item.id;
+        option.textContent = data.name;
+        select.appendChild(option);
+      }
+    });
+
+  } catch (error) {
+    console.error(error);
+    alert('Could not load quiz years.');
   }
 };
 </script>
@@ -920,6 +957,32 @@ window.loadCourseProgrammes = async function() {
     alert('Could not load programmes.');
   }
 };
+  window.loadQuizProgrammes = async function() {
+  const select = document.getElementById('quizProgramme');
+
+  select.replaceChildren(
+    new Option('Select Programme', '')
+  );
+
+  try {
+    const snapshot = await getDocs(collection(db, 'programmes'));
+
+    snapshot.forEach(item => {
+      const data = item.data();
+
+      if (data.active === true) {
+        const option = document.createElement('option');
+        option.value = item.id;
+        option.textContent = data.name + ' (' + data.code + ')';
+        select.appendChild(option);
+      }
+    });
+
+  } catch (error) {
+    console.error(error);
+    alert('Could not load quiz programmes.');
+  }
+};
   // LOAD YEARS FOR COURSE UNIT MANAGEMENT
 window.loadCourseYears = async function() {
   const programmeId = document.getElementById('courseProgramme').value;
@@ -989,6 +1052,44 @@ window.loadCourseSemesters = async function() {
   } catch (error) {
     console.error(error);
     alert('Could not load semesters.');
+  }
+};
+  window.loadQuizSemesters = async function() {
+  const programmeId = document.getElementById('quizProgramme').value;
+  const yearId = document.getElementById('quizYear').value;
+  const select = document.getElementById('quizSemester');
+
+  select.replaceChildren(
+    new Option('Select Semester', '')
+  );
+
+  document.getElementById('quizCourseUnit').replaceChildren(
+    new Option('Select Course Unit', '')
+  );
+
+  if (!programmeId || !yearId) return;
+
+  try {
+    const snapshot = await getDocs(collection(db, 'semesters'));
+
+    snapshot.forEach(item => {
+      const data = item.data();
+
+      if (
+        data.programmeId === programmeId &&
+        data.yearId === yearId &&
+        data.active === true
+      ) {
+        const option = document.createElement('option');
+        option.value = item.id;
+        option.textContent = data.name;
+        select.appendChild(option);
+      }
+    });
+
+  } catch (error) {
+    console.error(error);
+    alert('Could not load quiz semesters.');
   }
 };
   // ADD COURSE UNIT
@@ -1220,6 +1321,43 @@ window.loadCourseUnits = async function() {
   } catch (error) {
     console.error(error);
     list.textContent = 'Could not load course units.';
+  }
+};
+  window.loadQuizCourseUnits = async function() {
+  const programmeId = document.getElementById('quizProgramme').value;
+  const yearId = document.getElementById('quizYear').value;
+  const semesterId = document.getElementById('quizSemester').value;
+
+  const select = document.getElementById('quizCourseUnit');
+
+  select.replaceChildren(
+    new Option('Select Course Unit', '')
+  );
+
+  if (!programmeId || !yearId || !semesterId) return;
+
+  try {
+    const snapshot = await getDocs(collection(db, 'course_units'));
+
+    snapshot.forEach(item => {
+      const data = item.data();
+
+      if (
+        data.programmeId === programmeId &&
+        data.yearId === yearId &&
+        data.semesterId === semesterId &&
+        data.active === true
+      ) {
+        const option = document.createElement('option');
+        option.value = item.id;
+        option.textContent = data.code + ' - ' + data.name;
+        select.appendChild(option);
+      }
+    });
+
+  } catch (error) {
+    console.error(error);
+    alert('Could not load quiz course units.');
   }
 };
   // LOAD PROGRAMMES FOR COURSE UNIT MANAGEMENT
