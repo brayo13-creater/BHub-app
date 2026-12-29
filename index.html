@@ -127,6 +127,9 @@ There is no public administrator registration. Students cannot create or promote
   <button onclick="show('pastPapersManagement'); window.loadPastPaperProgrammes();">
   Manage Past Papers
   </button>
+  <button onclick="show('studyQuizzesManagement'); window.loadQuizProgrammes();">
+  Manage Study Quizzes
+  </button>
 
   <button onclick="show('home')">Return Home</button>
 </section>
@@ -256,6 +259,78 @@ There is no public administrator registration. Students cannot create or promote
   <h3>Uploaded Past Papers</h3>
   <div id="pastPapersList">
     No past papers loaded yet.
+  </div>
+
+  <button onclick="show('admin')">
+    Back to Dashboard
+  </button>
+
+  </section>
+  <section id="studyQuizzesManagement" class="card hidden">
+
+  <h2>Study Quizzes Management</h2>
+  <p>Create and manage quizzes for BHub students.</p>
+
+  <label>Select Programme</label>
+  <select id="quizProgramme">
+    <option value="">Select Programme</option>
+  </select>
+
+  <label>Select Year</label>
+  <select id="quizYear">
+    <option value="">Select Year</option>
+  </select>
+
+  <label>Select Semester</label>
+  <select id="quizSemester">
+    <option value="">Select Semester</option>
+  </select>
+
+  <label>Select Course Unit</label>
+  <select id="quizCourseUnit">
+    <option value="">Select Course Unit</option>
+  </select>
+
+  <label>Quiz Title</label>
+  <input
+    type="text"
+    id="quizTitle"
+    placeholder="Enter quiz title"
+  >
+
+  <label>Instructions</label>
+  <textarea
+    id="quizInstructions"
+    placeholder="Enter quiz instructions"
+  ></textarea>
+
+  <label>Time Limit (minutes)</label>
+  <input
+    type="number"
+    id="quizTimeLimit"
+    min="1"
+    placeholder="e.g. 30"
+  >
+
+  <h3>Questions</h3>
+
+  <div id="quizQuestions">
+    <p>No questions added yet.</p>
+  </div>
+
+  <button onclick="window.addQuizQuestion()">
+    Add Question
+  </button>
+
+  <button onclick="window.saveQuiz()">
+    Save Quiz
+  </button>
+
+  <div id="quizMessage" class="result hidden"></div>
+
+  <h3>Registered Quizzes</h3>
+  <div id="quizList">
+    No quizzes loaded yet.
   </div>
 
   <button onclick="show('admin')">
