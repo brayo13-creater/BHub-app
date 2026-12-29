@@ -124,6 +124,9 @@ There is no public administrator registration. Students cannot create or promote
   <button onclick="show('lectureNotesManagement'); window.loadLectureProgrammes();">
   Manage Lecture Notes
   </button>
+  <button onclick="show('pastPapersManagement'); window.loadPastPaperProgrammes();">
+  Manage Past Papers
+  </button>
 
   <button onclick="show('home')">Return Home</button>
 </section>
@@ -187,6 +190,78 @@ There is no public administrator registration. Students cannot create or promote
   <div id="semesterList">Select a programme and year.</div>
 
   <button onclick="show('admin')">Back to Dashboard</button>
+  </section>
+  <section id="pastPapersManagement" class="card hidden">
+
+  <h2>Past Examination Papers Management</h2>
+  <p>Organise past examination papers for BHub students.</p>
+
+  <label>Select Programme</label>
+  <select id="pastPaperProgramme">
+    <option value="">Select Programme</option>
+  </select>
+
+  <label>Select Year</label>
+  <select id="pastPaperYear">
+    <option value="">Select Year</option>
+  </select>
+
+  <label>Select Semester</label>
+  <select id="pastPaperSemester">
+    <option value="">Select Semester</option>
+  </select>
+
+  <label>Select Course Unit</label>
+  <select id="pastPaperCourseUnit">
+    <option value="">Select Course Unit</option>
+  </select>
+
+  <label>Examination Year</label>
+  <input
+    type="number"
+    id="pastPaperExamYear"
+    placeholder="e.g. 2025"
+    min="2000"
+    max="2100"
+  >
+
+  <label>Examination Type</label>
+  <select id="pastPaperType">
+    <option value="">Select Examination Type</option>
+    <option value="Main Examination">Main Examination</option>
+    <option value="Retake Examination">Retake Examination</option>
+    <option value="Special Examination">Special Examination</option>
+  </select>
+
+  <label>Paper Title</label>
+  <input
+    type="text"
+    id="pastPaperTitle"
+    placeholder="Enter examination paper title"
+  >
+
+  <label>Select PDF Document</label>
+  <input
+    type="file"
+    id="pastPaperFile"
+    accept="application/pdf"
+  >
+
+  <button onclick="window.uploadPastPaper()">
+    Upload Past Paper
+  </button>
+
+  <div id="pastPaperMessage" class="result hidden"></div>
+
+  <h3>Uploaded Past Papers</h3>
+  <div id="pastPapersList">
+    No past papers loaded yet.
+  </div>
+
+  <button onclick="show('admin')">
+    Back to Dashboard
+  </button>
+
   </section>
   
 <section id="courseUnitsManagement" class="card hidden">
