@@ -992,6 +992,150 @@ window.loadCourseSemesters = async function() {
   }
 };
   // ADD COURSE UNIT
+  window.quizQuestionCount = 0;
+
+window.addQuizQuestion = function() {
+  const container = document.getElementById('quizQuestions');
+
+  if (window.quizQuestionCount === 0) {
+    container.replaceChildren();
+  }
+
+  window.quizQuestionCount++;
+
+  const number = window.quizQuestionCount;
+
+  const questionBox = document.createElement('div');
+  questionBox.className = 'card';
+
+  const heading = document.createElement('h4');
+  heading.textContent = 'Question ' + number;
+  questionBox.appendChild(heading);
+
+  const question = document.createElement('textarea');
+  question.className = 'quiz-question';
+  question.placeholder = 'Enter your question';
+  questionBox.appendChild(question);
+
+  for (let i = 1; i <= 4; i++) {
+    const option = document.createElement('input');
+    option.type = 'text';
+    option.className = 'quiz-option';
+    option.placeholder = 'Option ' + i;
+    questionBox.appendChild(option);
+  }
+
+  const label = document.createElement('label');
+  label.textContent = 'Correct Answer';
+  questionBox.appendChild(label);
+
+  const correct = document.createElement('select');
+  correct.className = 'quiz-correct-answer';
+
+  for (let i = 1; i <= 4; i++) {
+    const option = document.createElement('option');
+    option.value = String(i);
+    option.textContent = 'Option ' + i;
+    correct.appendChild(option);
+  }
+
+  questionBox.appendChild(correct);
+  container.appendChild(questionBox);
+};
+
+
+window.saveQuiz = async function() {
+  const programmeId = document.getElementById('quizProgramme').value;
+  const yearId = document.getElementById('quizYear').value;
+  const semesterId = document.getElementById('quizSemester').value;
+  const courseUnitId = document.getElementById('quizCourseUnit').value;
+
+  const title = document.getElementById('quizTitle').value.trim();
+  const instructions = document.getElementById('quizInstructions').value.trim();
+  const timeLimit = Number(document.getElementById('quizTimeLimit').value);
+
+  const message = document.getElementById('quizMessage');
+  const container = document.getElementById('quizQuestions');
+
+  message.classList.remove('hidden');
+
+  if (!programmeId || !yearId || !semesterId || !courseUnitId || !title) {
+    message.textContent = 'Please complete all quiz details and select the academic structure.';
+    return;
+  }
+
+  const questionBoxes = container.querySelectorAll('.card');
+
+  if (questionBoxes.length === 0) {
+    message.textContent = 'Please add at least one question.';
+    return;
+  }
+
+  const questions = [];
+
+  for (const box of questionBoxes) {
+    const question = box.querySelector('.quiz-question').value.trim();
+
+    const options = Array.from(
+      box.querySelectorAll('.quiz-option')
+    ).map(function(option) {
+      return option.value.trim();
+    });
+
+    const correctAnswer = Number(
+      box.querySelector('.quiz-correct-answer').value
+    );
+
+    if (!question || options.some(option => !option)) {
+      message.textContent = 'Please complete every question and all four options.';
+      return;
+    }
+
+    questions.push({
+      question: question,
+      options: options,
+      correctAnswer: correctAnswer
+    });
+  }
+
+  if (!Number.isInteger(timeLimit) || timeLimit < 1) {
+    message.textContent = 'Enter a valid time limit in minutes.';
+    return;
+  }
+
+  message.textContent = 'Saving quiz...';
+
+  try {
+    await addDoc(collection(db, 'quizzes'), {
+      programmeId: programmeId,
+      yearId: yearId,
+      semesterId: semesterId,
+      courseUnitId: courseUnitId,
+      title: title,
+      instructions: instructions,
+      timeLimit: timeLimit,
+      questions: questions,
+      active: true,
+      createdAt: new Date().toISOString()
+    });
+
+    message.textContent = 'Quiz saved successfully.';
+
+    document.getElementById('quizTitle').value = '';
+    document.getElementById('quizInstructions').value = '';
+    document.getElementById('quizTimeLimit').value = '';
+
+    container.replaceChildren(
+      document.createTextNode('No questions added yet.')
+    );
+
+    window.quizQuestionCount = 0;
+
+  } catch (error) {
+    console.error(error);
+    message.textContent = 'Could not save quiz: ' + error.message;
+  }
+};
 window.addCourseUnit = async function() {
   const programmeId = document.getElementById('courseProgramme').value;
   const yearId = document.getElementById('courseYear').value;
