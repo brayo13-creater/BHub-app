@@ -372,6 +372,7 @@ window.loadYearProgrammes = async function() {
 // LOAD REGISTERED PROGRAMMES
 window.loadProgrammes = async function() {
   const list = document.getElementById('programmeList');
+list.textContent = 'Programme loading function started...';
   list.textContent = 'Loading programmes...';
 
   try {
