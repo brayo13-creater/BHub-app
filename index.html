@@ -1598,7 +1598,10 @@ window.saveQuiz = async function() {
         value: 5000,
         validityMonths: 5,
         status: 'unused',
-        createdAt: new Date().toISOString()
+        createdAt: new Date().toISOString(),
+expiresAt: new Date(
+  new Date().setMonth(new Date().getMonth() + 5)
+).toISOString()
       });
 
       generatedCodes.push(code);
