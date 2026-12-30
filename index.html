@@ -50,6 +50,7 @@ input{width:100%;padding:14px;border:1px solid #cbd8ce;border-radius:9px;margin:
   <button onclick="window.sendStudentOTP()">
     Send Verification Code
   </button>
+  <div id="recaptcha-container"></div>
 
   <label>Enter OTP Code</label>
   <input
@@ -547,8 +548,13 @@ window.show = function(id) {
 <script type="module">
 import {initializeApp}
 from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
-import {getAuth,signInWithEmailAndPassword,signOut}
-from "https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
+import {
+  getAuth,
+  signInWithEmailAndPassword,
+  signOut,
+  RecaptchaVerifier,
+  signInWithPhoneNumber
+} from "https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
 import {
   getFirestore,
   doc,
@@ -578,6 +584,73 @@ const firebaseConfig = {
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const db = getFirestore(app);
+  let studentConfirmationResult = null;
+let studentRecaptchaVerifier = null;
+
+window.sendStudentOTP = async function() {
+  const phone = document.getElementById('studentPhone').value.trim();
+  const message = document.getElementById('studentLoginMessage');
+
+  if (!phone.startsWith('+')) {
+    message.textContent = 'Enter your phone number with country code, e.g. +2567XXXXXXXX.';
+    return;
+  }
+
+  message.textContent = 'Preparing phone verification...';
+
+  try {
+    if (!studentRecaptchaVerifier) {
+      studentRecaptchaVerifier = new RecaptchaVerifier(
+        auth,
+        'recaptcha-container',
+        { size: 'normal' }
+      );
+    }
+
+    await studentRecaptchaVerifier.render();
+
+    studentConfirmationResult = await signInWithPhoneNumber(
+      auth,
+      phone,
+      studentRecaptchaVerifier
+    );
+
+    message.textContent = 'Verification code sent. Check your phone.';
+  } catch (error) {
+    console.error(error);
+    message.textContent = 'Could not send code: ' + error.message;
+
+    if (studentRecaptchaVerifier) {
+      studentRecaptchaVerifier.clear();
+      studentRecaptchaVerifier = null;
+    }
+  }
+};
+
+window.verifyStudentOTP = async function() {
+  const code = document.getElementById('studentOTP').value.trim();
+  const message = document.getElementById('studentLoginMessage');
+
+  if (!studentConfirmationResult) {
+    message.textContent = 'Request a verification code first.';
+    return;
+  }
+
+  if (!code) {
+    message.textContent = 'Enter the verification code.';
+    return;
+  }
+
+  try {
+    await studentConfirmationResult.confirm(code);
+
+    message.textContent = 'Phone verified successfully.';
+    show('student');
+  } catch (error) {
+    console.error(error);
+    message.textContent = 'Verification failed: ' + error.message;
+  }
+};
 window.adminLogin = async function() {
   const email = document.getElementById('adminEmail').value.trim();
   const password = document.getElementById('adminPassword').value;
