@@ -526,7 +526,7 @@ There is no public administrator registration. Students cannot create or promote
 window.show = function(id) {
 
   if (id === 'student' || id === 'subscription') {
-    const user = auth.currentUser;
+    const user = window.bhubAuth.currentUser;
 
     const phoneVerified =
       user &&
