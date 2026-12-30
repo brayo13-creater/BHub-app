@@ -553,6 +553,7 @@ window.adminLogin = async function() {
   let user = null;
 
   try {
+    alert('STEP 2: Connecting to Firebase Authentication');
     const credential = await signInWithEmailAndPassword(auth, email, password);
     user = credential.user;
 
