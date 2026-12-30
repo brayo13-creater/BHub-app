@@ -269,6 +269,32 @@ There is no public administrator registration. Students cannot create or promote
   </button>
 
   </section>
+  <section id="voucherManagement" class="card hidden">
+  <h2>Voucher Management</h2>
+
+  <p>Generate and manage student access vouchers.</p>
+
+  <label>Voucher Value (UGX)</label>
+  <input type="number" id="voucherValue" value="5000" readonly>
+
+  <label>Validity (Months)</label>
+  <input type="number" id="voucherValidity" value="5" readonly>
+
+  <label>Number of Vouchers</label>
+  <input type="number" id="voucherQuantity" min="1" max="100"
+    placeholder="Enter quantity">
+
+  <button onclick="window.generateVouchers()">
+    Generate Vouchers
+  </button>
+
+  <div id="voucherMessage"></div>
+
+  <h3>Generated Vouchers</h3>
+  <div id="voucherList">
+    No vouchers generated yet.
+  </div>
+  </section>
   <section id="studyQuizzesManagement" class="card hidden">
 
   <h2>Study Quizzes Management</h2>
