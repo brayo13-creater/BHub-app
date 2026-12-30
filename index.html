@@ -512,7 +512,7 @@ import {
   addDoc,
   getDocs
 } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
-
+window.loadQuizYears = async function() { ... }; 
 import {
   getStorage,
   ref,
@@ -535,7 +535,6 @@ const db = getFirestore(app);
 
 console.log("BHUB LOGIN SCRIPT LOADED");
 console.log('BHub admin login function loaded');
-window.loadQuizYears = async function() { ... }; 
 window.adminLogin = async function() {
   const email = document.getElementById('adminEmail').value.trim();
   const password = document.getElementById('adminPassword').value;
