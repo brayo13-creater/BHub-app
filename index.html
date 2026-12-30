@@ -529,6 +529,31 @@ There is no public administrator registration. Students cannot create or promote
 
 <script>
 window.show = function(id) {
+
+  // Protect student pages until phone verification
+  if (id === 'student' || id === 'subscription') {
+    const user = auth.currentUser;
+
+    const phoneVerified =
+      user &&
+      user.phoneNumber &&
+      user.providerData.some(
+        provider => provider.providerId === 'phone'
+      );
+
+    if (!phoneVerified) {
+      id = 'studentLogin';
+
+      const message =
+        document.getElementById('studentLoginMessage');
+
+      if (message) {
+        message.textContent =
+          'Please verify your phone number before continuing.';
+      }
+    }
+  }
+
   document.querySelectorAll('section').forEach(section => {
     section.classList.add('hidden');
   });
@@ -542,7 +567,6 @@ window.show = function(id) {
     alert('BHub could not find section: ' + id);
   }
 };
-  
 </script>
 
 <script type="module">
