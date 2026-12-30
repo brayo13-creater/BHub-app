@@ -1660,11 +1660,22 @@ expiresAt: expiryDate.toISOString()
           : 'Not set');
 
       const status = document.createElement('p');
-      status.textContent = 'Status: ' + data.status;
+
+let displayedStatus = data.status;
+
+if (
+  data.status === 'unused' &&
+  data.expiresAt &&
+  new Date(data.expiresAt) <= new Date()
+) {
+  displayedStatus = 'expired';
+}
+
+status.textContent = 'Status: ' + displayedStatus;
 
       row.append(code, value, validity, expiry, status);
 
-      if (data.status === 'unused') {
+     if (displayedStatus === 'unused') {
         const redeemButton = document.createElement('button');
         redeemButton.textContent = 'Mark as Redeemed';
 
