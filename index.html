@@ -130,7 +130,7 @@ There is no public administrator registration. Students cannot create or promote
   <button onclick="show('studyQuizzesManagement'); window.loadQuizProgrammes();">
   Manage Study Quizzes
   </button>
-  <button onclick="show('voucherManagement');">
+  <button onclick="show('voucherManagement'); window.loadVouchers();">
   Manage Vouchers
   </button>
 
@@ -1615,6 +1615,48 @@ window.saveQuiz = async function() {
     console.error(error);
     message.textContent =
       'Voucher generation failed: ' + error.message;
+  }
+};
+  window.loadVouchers = async function() {
+  const list = document.getElementById('voucherList');
+
+  list.textContent = 'Loading vouchers...';
+
+  try {
+    const snapshot = await getDocs(collection(db, 'vouchers'));
+
+    if (snapshot.empty) {
+      list.textContent = 'No vouchers generated yet.';
+      return;
+    }
+
+    list.replaceChildren();
+
+    snapshot.forEach(item => {
+      const data = item.data();
+
+      const row = document.createElement('div');
+      row.className = 'card';
+
+      const code = document.createElement('p');
+      code.textContent = 'Code: ' + data.code;
+
+      const value = document.createElement('p');
+      value.textContent = 'Value: UGX ' + data.value;
+
+      const validity = document.createElement('p');
+      validity.textContent = 'Validity: ' + data.validityMonths + ' months';
+
+      const status = document.createElement('p');
+      status.textContent = 'Status: ' + data.status;
+
+      row.append(code, value, validity, status);
+      list.appendChild(row);
+    });
+
+  } catch (error) {
+    console.error(error);
+    list.textContent = 'Could not load vouchers: ' + error.message;
   }
 };
 window.addCourseUnit = async function() {
