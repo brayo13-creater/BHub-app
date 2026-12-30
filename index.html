@@ -493,7 +493,7 @@ window.show = function(id) {
 
   } catch (error) {
     console.error(error);
-    alert('Could not load quiz years.');
+  alert('Could not load quiz years: ' + error.code + ' - ' + error.message);
   }
 };
 </script>
