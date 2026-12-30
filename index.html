@@ -1641,17 +1641,6 @@ expiresAt: expiryDate.toISOString()
 
     snapshot.forEach(item => {
       const data = item.data();
-      if (
-  data.status === 'unused' &&
-  data.expiresAt &&
-  new Date(data.expiresAt) <= new Date()
-) {
-  updateDoc(doc(db, 'vouchers', item.id), {
-    status: 'expired'
-  });
-
-  data.status = 'expired';
-      }
 
       const row = document.createElement('div');
       row.className = 'card';
