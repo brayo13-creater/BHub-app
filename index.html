@@ -1561,6 +1561,62 @@ window.saveQuiz = async function() {
     message.textContent = 'Could not save quiz: ' + error.message;
   }
 };
+  window.generateVouchers = async function() {
+  const quantity = Number(
+    document.getElementById('voucherQuantity').value
+  );
+
+  const message = document.getElementById('voucherMessage');
+
+  message.classList.remove('hidden');
+
+  if (!Number.isInteger(quantity) || quantity < 1 || quantity > 100) {
+    message.textContent = 'Enter a quantity between 1 and 100.';
+    return;
+  }
+
+  message.textContent = 'Generating vouchers...';
+
+  const generatedCodes = [];
+
+  try {
+    const characters = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+
+    for (let i = 0; i < quantity; i++) {
+      const randomValues = new Uint8Array(12);
+      crypto.getRandomValues(randomValues);
+
+      let code = '';
+
+      randomValues.forEach(value => {
+        code += characters[value % characters.length];
+      });
+
+      await addDoc(collection(db, 'vouchers'), {
+        code: code,
+        value: 5000,
+        validityMonths: 5,
+        status: 'unused',
+        createdAt: new Date().toISOString()
+      });
+
+      generatedCodes.push(code);
+    }
+
+    message.textContent =
+      'Successfully generated ' + generatedCodes.length + ' vouchers.';
+
+    document.getElementById('voucherList').textContent =
+      generatedCodes.join('\n');
+
+    document.getElementById('voucherQuantity').value = '';
+
+  } catch (error) {
+    console.error(error);
+    message.textContent =
+      'Voucher generation failed: ' + error.message;
+  }
+};
 window.addCourseUnit = async function() {
   const programmeId = document.getElementById('courseProgramme').value;
   const yearId = document.getElementById('courseYear').value;
