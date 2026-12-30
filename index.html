@@ -1581,6 +1581,9 @@ window.saveQuiz = async function() {
   const generatedCodes = [];
 
   try {
+    const createdDate = new Date();
+const expiryDate = new Date(createdDate);
+expiryDate.setMonth(expiryDate.getMonth() + 5);
     const characters = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 
     for (let i = 0; i < quantity; i++) {
@@ -1598,8 +1601,8 @@ window.saveQuiz = async function() {
         value: 5000,
         validityMonths: 5,
         status: 'unused',
-        createdAt: new Date().toISOString(),
-expiresAt: new Date(
+        createdAt: createdDate.toISOString(),
+expiresAt: expiryDate.toISOString()
   new Date().setMonth(new Date().getMonth() + 5)
 ).toISOString()
       });
