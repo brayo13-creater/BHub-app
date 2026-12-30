@@ -200,17 +200,17 @@ There is no public administrator registration. Students cannot create or promote
   <p>Organise past examination papers for BHub students.</p>
 
   <label>Select Programme</label>
-  <select id="pastPaperProgramme">
+  <select id="pastPaperProgramme" onchange="window.loadPastPaperYears()">
     <option value="">Select Programme</option>
   </select>
 
   <label>Select Year</label>
-  <select id="pastPaperYear">
+  <select id="pastPaperYear" onchange="window.loadPastPaperSemesters()">
     <option value="">Select Year</option>
   </select>
 
   <label>Select Semester</label>
-  <select id="pastPaperSemester">
+  <select id="pastPaperSemester" onchange="window.loadPastPaperCourseUnits()">
     <option value="">Select Semester</option>
   </select>
 
@@ -1003,6 +1003,32 @@ window.loadLectureProgrammes = async function() {
     alert('Could not load lecture note programmes.');
   }
 };
+  window.loadPastPaperProgrammes = async function() {
+  const select = document.getElementById('pastPaperProgramme');
+
+  select.replaceChildren(
+    new Option('Select Programme', '')
+  );
+
+  try {
+    const snapshot = await getDocs(collection(db, 'programmes'));
+
+    snapshot.forEach(item => {
+      const data = item.data();
+
+      if (data.active === true) {
+        const option = document.createElement('option');
+        option.value = item.id;
+        option.textContent = data.name + ' (' + data.code + ')';
+        select.appendChild(option);
+      }
+    });
+
+  } catch (error) {
+    console.error(error);
+    alert('Could not load past paper programmes.');
+  }
+};
   // LOAD YEARS FOR LECTURE NOTES
 window.loadLectureYears = async function() {
   const programmeId =
@@ -1040,6 +1066,44 @@ window.loadLectureYears = async function() {
   } catch (error) {
     console.error(error);
     alert('Could not load lecture note years.');
+  }
+};
+  window.loadPastPaperYears = async function() {
+  const programmeId =
+    document.getElementById('pastPaperProgramme').value;
+
+  const select = document.getElementById('pastPaperYear');
+
+  select.replaceChildren(
+    new Option('Select Year', '')
+  );
+
+  document.getElementById('pastPaperSemester').replaceChildren(
+    new Option('Select Semester', '')
+  );
+
+  if (!programmeId) return;
+
+  try {
+    const snapshot = await getDocs(collection(db, 'years'));
+
+    snapshot.forEach(item => {
+      const data = item.data();
+
+      if (
+        data.programmeId === programmeId &&
+        data.active === true
+      ) {
+        const option = document.createElement('option');
+        option.value = item.id;
+        option.textContent = data.name;
+        select.appendChild(option);
+      }
+    });
+
+  } catch (error) {
+    console.error(error);
+    alert('Could not load past paper years.');
   }
 };
   // LOAD SEMESTERS FOR LECTURE NOTES
@@ -1080,6 +1144,49 @@ window.loadLectureSemesters = async function() {
   } catch (error) {
     console.error(error);
     alert('Could not load lecture note semesters.');
+  }
+};
+  window.loadPastPaperSemesters = async function() {
+  const programmeId =
+    document.getElementById('pastPaperProgramme').value;
+
+  const yearId =
+    document.getElementById('pastPaperYear').value;
+
+  const select =
+    document.getElementById('pastPaperSemester');
+
+  select.replaceChildren(
+    new Option('Select Semester', '')
+  );
+
+  document.getElementById('pastPaperCourseUnit').replaceChildren(
+    new Option('Select Course Unit', '')
+  );
+
+  if (!programmeId || !yearId) return;
+
+  try {
+    const snapshot = await getDocs(collection(db, 'semesters'));
+
+    snapshot.forEach(item => {
+      const data = item.data();
+
+      if (
+        data.programmeId === programmeId &&
+        data.yearId === yearId &&
+        data.active === true
+      ) {
+        const option = document.createElement('option');
+        option.value = item.id;
+        option.textContent = data.name;
+        select.appendChild(option);
+      }
+    });
+
+  } catch (error) {
+    console.error(error);
+    alert('Could not load past paper semesters.');
   }
 };
   // LOAD COURSE UNITS FOR LECTURE NOTES
@@ -1124,6 +1231,49 @@ window.loadLectureCourseUnits = async function() {
   } catch (error) {
     console.error(error);
     alert('Could not load lecture note course units.');
+  }
+};
+  window.loadPastPaperCourseUnits = async function() {
+  const programmeId =
+    document.getElementById('pastPaperProgramme').value;
+
+  const yearId =
+    document.getElementById('pastPaperYear').value;
+
+  const semesterId =
+    document.getElementById('pastPaperSemester').value;
+
+  const select =
+    document.getElementById('pastPaperCourseUnit');
+
+  select.replaceChildren(
+    new Option('Select Course Unit', '')
+  );
+
+  if (!programmeId || !yearId || !semesterId) return;
+
+  try {
+    const snapshot = await getDocs(collection(db, 'course_units'));
+
+    snapshot.forEach(item => {
+      const data = item.data();
+
+      if (
+        data.programmeId === programmeId &&
+        data.yearId === yearId &&
+        data.semesterId === semesterId &&
+        data.active === true
+      ) {
+        const option = document.createElement('option');
+        option.value = item.id;
+        option.textContent = data.code + ' - ' + data.name;
+        select.appendChild(option);
+      }
+    });
+
+  } catch (error) {
+    console.error(error);
+    alert('Could not load past paper course units.');
   }
 };
   // LOAD YEARS FOR COURSE UNIT MANAGEMENT
