@@ -525,6 +525,42 @@ const firebaseConfig = {
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const db = getFirestore(app);
+  window.adminLogin = async function() {
+  const email = document.getElementById('adminEmail').value.trim();
+  const password = document.getElementById('adminPassword').value;
+
+  if (!email || !password) {
+    alert('Please enter your administrator email and password.');
+    return;
+  }
+
+  try {
+    const credential = await signInWithEmailAndPassword(
+      auth,
+      email,
+      password
+    );
+
+    const adminRef = doc(db, 'admins', credential.user.uid);
+    const adminSnap = await getDoc(adminRef);
+
+    if (
+      !adminSnap.exists() ||
+      adminSnap.data().role !== 'super_admin' ||
+      adminSnap.data().active !== true
+    ) {
+      await signOut(auth);
+      alert('Access denied. Administrator account is not authorized.');
+      return;
+    }
+
+    window.show('admin');
+
+  } catch (error) {
+    console.error('Admin login error:', error);
+    alert('Admin login failed: ' + error.message);
+  }
+};
   console.log("BHUB LOGIN SCRIPT LOADED");
 window.loadQuizYears = async function() {
   const programmeId = document.getElementById('quizProgramme').value;
@@ -1192,7 +1228,7 @@ window.loadLectureSemesters = async function() {
     new Option('Select Semester', '')
   );
 
-  document.getElementById('pastPaperCourseUnit').replaceChildren(
+  document.getElementById('pjastPaperCourseUnit').replaceChildren(
     new Option('Select Course Unit', '')
   );
 
