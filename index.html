@@ -634,7 +634,7 @@ window.adminLogin = async function() {
     if (
       adminData.email !== user.email ||
       adminData.role !== 'super_admin' ||
-      adminData.active !== this true
+      adminData.active !== true
     ) {
       await signOut(auth);
       box.textContent = 'Access denied. Administrator permissions are invalid.';
