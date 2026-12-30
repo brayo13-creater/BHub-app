@@ -460,43 +460,6 @@ window.show = function(id) {
   }
 };
   
-  
-  const programmeId = document.getElementById('quizProgramme').value;
-  const select = document.getElementById('quizYear');
-
-  select.replaceChildren(
-    new Option('Select Year', '')
-  );
-
-  document.getElementById('quizSemester').replaceChildren(
-    new Option('Select Semester', '')
-  );
-
-  document.getElementById('quizCourseUnit').replaceChildren(
-    new Option('Select Course Unit', '')
-  );
-
-  if (!programmeId) return;
-
-  try {
-    const snapshot = await getDocs(collection(db, 'years'));
-
-    snapshot.forEach(item => {
-      const data = item.data();
-
-      if (data.programmeId === programmeId && data.active === true) {
-        const option = document.createElement('option');
-        option.value = item.id;
-        option.textContent = data.name;
-        select.appendChild(option);
-      }
-    });
-
-  } catch (error) {
-    console.error(error);
-  alert('QUIZ ERROR DETAILS: ' + String(error));
-  }
-};
 </script>
 
 <script type="module">
@@ -512,7 +475,7 @@ import {
   addDoc,
   getDocs
 } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
-window.loadQuizYears = async function() { ... }; 
+
 import {
   getStorage,
   ref,
