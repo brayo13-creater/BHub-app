@@ -32,12 +32,41 @@ input{width:100%;padding:14px;border:1px solid #cbd8ce;border-radius:9px;margin:
 <section id="home" class="card">
 <h2>Welcome to BHub</h2>
 <p>Choose your portal to continue.</p>
-<button onclick="show('student')">Student Portal</button>
+<button onclick="show('studentLogin')">Student Login / Register</button>
 <button onclick="show('adminLogin')">🔒 Administrator Login</button>
 <p class="small">Administrator access is restricted to authorized accounts.</p>
 </section>
 
-<section id="student" class="card hidden">
+<section id="studentLogin" class="card hidden">
+  <h2> BHub Student Login / Registration</h2>
+
+  <label>Student Phone Number</label>
+  <input
+    type="tel"
+    id="studentPhone"
+    placeholder="+2567XXXXXXXX"
+  >
+
+  <button onclick="window.sendStudentOTP()">
+    Send Verification Code
+  </button>
+
+  <label>Enter OTP Code</label>
+  <input
+    type="text"
+    id="studentOTP"
+    placeholder="Enter verification code"
+  >
+
+  <button onclick="window.verifyStudentOTP()">
+    Verify and Continue
+  </button>
+
+  <p id="studentLoginMessage"></p>
+
+  <button onclick="show('home')">Back</button>
+</section>
+  <section id="student" class="card hidden">
   <h2>Student Dashboard</h2>
 
   <div class="card">
@@ -77,7 +106,9 @@ input{width:100%;padding:14px;border:1px solid #cbd8ce;border-radius:9px;margin:
 <p>Five months of access.</p>
 <label>Enter Voucher Code</label>
 <input id="voucher" placeholder="Enter voucher code">
-<button onclick="alert('Voucher verification is not connected yet.')">Activate Subscription</button>
+<button onclick="window.activateStudentVoucher()">
+  Activate Subscription
+</button>
 <button onclick="show('student')">Back</button>
 </section>
 
