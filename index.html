@@ -88,7 +88,9 @@ input{width:100%;padding:14px;border:1px solid #cbd8ce;border-radius:9px;margin:
     <p>Online Examinations</p>
   </div>
 
-  <button onclick="show('home')">Sign Out</button>
+  <button onclick="window.studentSignOut()">
+  Sign Out
+  </button>
 </section>
 <h2>Student Portal</h2>
 <button onclick="show('subscription')">My Subscription</button>
@@ -673,6 +675,28 @@ window.verifyStudentOTP = async function() {
   } catch (error) {
     console.error(error);
     message.textContent = 'Verification failed: ' + error.message;
+  }
+};
+  window.studentSignOut = async function() {
+  try {
+    await signOut(auth);
+
+    studentConfirmationResult = null;
+
+    if (studentRecaptchaVerifier) {
+      studentRecaptchaVerifier.clear();
+      studentRecaptchaVerifier = null;
+    }
+
+    document.getElementById('studentPhone').value = '';
+    document.getElementById('studentOTP').value = '';
+    document.getElementById('studentLoginMessage').textContent = '';
+
+    show('home');
+
+  } catch (error) {
+    console.error(error);
+    alert('Sign out failed: ' + error.message);
   }
 };
 window.adminLogin = async function() {
