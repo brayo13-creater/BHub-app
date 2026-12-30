@@ -459,7 +459,7 @@ window.show = function(id) {
     alert('BHub could not find section: ' + id);
   }
 };
-  console.log('QUIZ MODULE CHECK:', typeof getDocs);
+  alert('QUIZ MODULE CHECK: ' + typeof getDocs);
   window.loadQuizYears = async function() {
   const programmeId = document.getElementById('quizProgramme').value;
   const select = document.getElementById('quizYear');
