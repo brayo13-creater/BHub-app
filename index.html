@@ -606,6 +606,7 @@ const firebaseConfig = {
 
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
+window.bhubAuth = auth;
 const db = getFirestore(app);
   let studentConfirmationResult = null;
 let studentRecaptchaVerifier = null;
@@ -655,7 +656,7 @@ window.sendStudentOTP = async function() {
   try {
     message.textContent = 'Starting development session...';
 
-    await signInAnonymously(auth);
+  await signInAnonymously(window.bhubAuth);
 
     message.textContent = 'Development login successful.';
 
