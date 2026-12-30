@@ -1848,6 +1848,17 @@ expiresAt: expiryDate.toISOString()
       'Voucher generation failed: ' + error.message;
   }
 };
+  window.activateStudentVoucher = async function() {
+  const user = window.bhubAuth.currentUser;
+
+  if (!user || user.isAnonymous) {
+    alert('A verified student account is required.');
+    return;
+  }
+
+  alert('Student voucher activation is not yet available. We are preparing secure voucher verification.');
+
+};
   window.loadVouchers = async function() {
   const list = document.getElementById('voucherList');
 
