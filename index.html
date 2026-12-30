@@ -1652,12 +1652,43 @@ window.saveQuiz = async function() {
       status.textContent = 'Status: ' + data.status;
 
       row.append(code, value, validity, status);
+
+if (data.status === 'unused') {
+  const redeemButton = document.createElement('button');
+  redeemButton.textContent = 'Mark as Redeemed';
+
+  redeemButton.onclick = function() {
+    window.markVoucherRedeemed(item.id);
+  };
+
+  row.appendChild(redeemButton);
+}
       list.appendChild(row);
     });
 
   } catch (error) {
     console.error(error);
     list.textContent = 'Could not load vouchers: ' + error.message;
+  }
+};
+  window.markVoucherRedeemed = async function(voucherId) {
+  if (!confirm('Are you sure you want to mark this voucher as redeemed?')) {
+    return;
+  }
+
+  try {
+    await updateDoc(doc(db, 'vouchers', voucherId), {
+      status: 'redeemed',
+      redeemedAt: new Date().toISOString()
+    });
+
+    alert('Voucher marked as redeemed successfully.');
+
+    await window.loadVouchers();
+
+  } catch (error) {
+    console.error(error);
+    alert('Could not update voucher: ' + error.message);
   }
 };
 window.addCourseUnit = async function() {
