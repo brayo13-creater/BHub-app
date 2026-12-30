@@ -459,8 +459,8 @@ window.show = function(id) {
     alert('BHub could not find section: ' + id);
   }
 };
-  alert('QUIZ MODULE CHECK: ' + typeof getDocs);
-  window.loadQuizYears = async function() {
+  
+  
   const programmeId = document.getElementById('quizProgramme').value;
   const select = document.getElementById('quizYear');
 
@@ -535,6 +535,7 @@ const db = getFirestore(app);
 
 console.log("BHUB LOGIN SCRIPT LOADED");
 console.log('BHub admin login function loaded');
+window.loadQuizYears = async function() { ... }; 
 window.adminLogin = async function() {
   const email = document.getElementById('adminEmail').value.trim();
   const password = document.getElementById('adminPassword').value;
