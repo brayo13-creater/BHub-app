@@ -495,6 +495,43 @@ const firebaseConfig = {
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const db = getFirestore(app);
+  window.loadQuizYears = async function() {
+  const programmeId = document.getElementById('quizProgramme').value;
+  const select = document.getElementById('quizYear');
+
+  select.replaceChildren(
+    new Option('Select Year', '')
+  );
+
+  document.getElementById('quizSemester').replaceChildren(
+    new Option('Select Semester', '')
+  );
+
+  document.getElementById('quizCourseUnit').replaceChildren(
+    new Option('Select Course Unit', '')
+  );
+
+  if (!programmeId) return;
+
+  try {
+    const snapshot = await getDocs(collection(db, 'years'));
+
+    snapshot.forEach(item => {
+      const data = item.data();
+
+      if (data.programmeId === programmeId && data.active === true) {
+        const option = document.createElement('option');
+        option.value = item.id;
+        option.textContent = data.name;
+        select.appendChild(option);
+      }
+    });
+
+  } catch (error) {
+    console.error(error);
+    alert('Could not load quiz years: ' + error.message);
+  }
+};
 
 console.log("BHUB LOGIN SCRIPT LOADED");
 console.log('BHub admin login function loaded');
