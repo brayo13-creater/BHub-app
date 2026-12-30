@@ -1648,13 +1648,17 @@ expiresAt: new Date(
       const value = document.createElement('p');
       value.textContent = 'Value: UGX ' + data.value;
 
-      const validity = document.createElement('p');
+      const expiry = document.createElement('p');
+expiry.textContent = 'Expires: ' +
+  (data.expiresAt
+    ? new Date(data.expiresAt).toLocaleDateString()
+    : 'Not set');
       validity.textContent = 'Validity: ' + data.validityMonths + ' months';
 
       const status = document.createElement('p');
       status.textContent = 'Status: ' + data.status;
 
-      row.append(code, value, validity, status);
+      row.append(code, value, validity, expiry, status);
 
 if (data.status === 'unused') {
   const redeemButton = document.createElement('button');
