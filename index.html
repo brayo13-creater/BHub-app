@@ -495,9 +495,6 @@ const firebaseConfig = {
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const db = getFirestore(app);
-  window.loadQuizYears = async function() {
-  const programmeId = document.getElementById('quizProgramme').value;
-  const select = document.getElementById('quizYear');
 
   select.replaceChildren(
     new Option('Select Year', '')
