@@ -62,6 +62,9 @@ input{width:100%;padding:14px;border:1px solid #cbd8ce;border-radius:9px;margin:
   <button onclick="window.verifyStudentOTP()">
     Verify and Continue
   </button>
+  <button onclick="window.studentDevelopmentLogin()">
+  Temporary Development Login
+  </button>
 
   <p id="studentLoginMessage"></p>
 
@@ -522,7 +525,6 @@ There is no public administrator registration. Students cannot create or promote
 <script>
 window.show = function(id) {
 
-  // Protect student pages until phone verification
   if (id === 'student' || id === 'subscription') {
     const user = auth.currentUser;
 
@@ -533,7 +535,11 @@ window.show = function(id) {
         provider => provider.providerId === 'phone'
       );
 
-    if (!phoneVerified) {
+    const developmentUser =
+      user &&
+      user.isAnonymous === true;
+
+    if (!phoneVerified && !developmentUser) {
       id = 'studentLogin';
 
       const message =
@@ -541,7 +547,7 @@ window.show = function(id) {
 
       if (message) {
         message.textContent =
-          'Please verify your phone number before continuing.';
+          'Please log in before accessing the student portal.';
       }
     }
   }
@@ -569,7 +575,8 @@ import {
   signInWithEmailAndPassword,
   signOut,
   RecaptchaVerifier,
-  signInWithPhoneNumber
+  signInWithPhoneNumber,
+  signInAnonymously
 } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
 import {
   getFirestore,
@@ -640,6 +647,24 @@ window.sendStudentOTP = async function() {
       studentRecaptchaVerifier.clear();
       studentRecaptchaVerifier = null;
     }
+  }
+};
+  window.studentDevelopmentLogin = async function() {
+  const message = document.getElementById('studentLoginMessage');
+
+  try {
+    message.textContent = 'Starting development session...';
+
+    await signInAnonymously(auth);
+
+    message.textContent = 'Development login successful.';
+
+    show('student');
+
+  } catch (error) {
+    console.error(error);
+    message.textContent =
+      'Development login failed: ' + error.message;
   }
 };
 
