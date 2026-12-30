@@ -1648,28 +1648,32 @@ expiresAt: new Date(
       const value = document.createElement('p');
       value.textContent = 'Value: UGX ' + data.value;
 
+      const validity = document.createElement('p');
+      validity.textContent =
+        'Validity: ' + data.validityMonths + ' months';
+
       const expiry = document.createElement('p');
-expiry.textContent = 'Expires: ' +
-  (data.expiresAt
-    ? new Date(data.expiresAt).toLocaleDateString()
-    : 'Not set');
-      validity.textContent = 'Validity: ' + data.validityMonths + ' months';
+      expiry.textContent = 'Expires: ' +
+        (data.expiresAt
+          ? new Date(data.expiresAt).toLocaleDateString()
+          : 'Not set');
 
       const status = document.createElement('p');
       status.textContent = 'Status: ' + data.status;
 
       row.append(code, value, validity, expiry, status);
 
-if (data.status === 'unused') {
-  const redeemButton = document.createElement('button');
-  redeemButton.textContent = 'Mark as Redeemed';
+      if (data.status === 'unused') {
+        const redeemButton = document.createElement('button');
+        redeemButton.textContent = 'Mark as Redeemed';
 
-  redeemButton.onclick = function() {
-    window.markVoucherRedeemed(item.id);
-  };
+        redeemButton.onclick = function() {
+          window.markVoucherRedeemed(item.id);
+        };
 
-  row.appendChild(redeemButton);
-}
+        row.appendChild(redeemButton);
+      }
+
       list.appendChild(row);
     });
 
