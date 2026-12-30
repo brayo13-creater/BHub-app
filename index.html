@@ -292,7 +292,7 @@ There is no public administrator registration. Students cannot create or promote
     </button>
 
   <div id="voucherMessage"></div>
-
+<button onclick="show('admin')">Back to Dashboard</button>
   <h3>Generated Vouchers</h3>
   <div id="voucherList">
     No vouchers generated yet.
@@ -601,7 +601,7 @@ window.adminLogin = async function() {
     if (
       adminData.email !== user.email ||
       adminData.role !== 'super_admin' ||
-      adminData.active !== true
+      adminData.active !== this true
     ) {
       await signOut(auth);
       box.textContent = 'Access denied. Administrator permissions are invalid.';
