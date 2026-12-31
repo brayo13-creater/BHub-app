@@ -72,6 +72,7 @@ input{width:100%;padding:14px;border:1px solid #cbd8ce;border-radius:9px;margin:
 </section>
   <section id="student" class="card hidden">
   <h2>Student Dashboard</h2>
+    <button onclick="show('studentProfile')">My Profile</button>
 
   <div class="card">
     <h3>Subscription Status</h3>
@@ -95,6 +96,27 @@ input{width:100%;padding:14px;border:1px solid #cbd8ce;border-radius:9px;margin:
   Sign Out
   </button>
 </section>
+  <section id="studentProfile" class="card hidden">
+  <h2>My Profile</h2>
+
+  <div class="card">
+    <p><strong>Student Name:</strong></p>
+    <p id="profileStudentName">Not available</p>
+
+    <p><strong>Registration Number:</strong></p>
+    <p id="profileRegistrationNumber">Not available</p>
+
+    <p><strong>Phone Number:</strong></p>
+    <p id="profilePhoneNumber">Not available</p>
+
+    <p><strong>Programme:</strong></p>
+    <p id="profileProgramme">Not available</p>
+  </div>
+
+  <button onclick="show('student')">
+    Back to Student Dashboard
+  </button>
+  </section>
 
 <section id="subscription" class="card hidden">
 <h2>My Subscription</h2>
