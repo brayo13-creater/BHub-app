@@ -707,10 +707,14 @@ window.verifyStudentOTP = async function() {
   }
 
   try {
-    await studentConfirmationResult.confirm(code);
+    const result = await studentConfirmationResult.confirm(code);
 
     message.textContent = 'Phone verified successfully.';
+
+    window.loadStudentProfile(result.user);
+
     show('student');
+
   } catch (error) {
     console.error(error);
     message.textContent = 'Verification failed: ' + error.message;
