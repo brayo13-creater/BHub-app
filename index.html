@@ -2016,7 +2016,7 @@ expiresAt: expiryDate.toISOString()
 window.activateStudentVoucher = async function() {
   const user = window.bhubAuth.currentUser;
 
-  if (!user || user.isAnonymous || !user.phoneNumber) {
+  if (!user || user.isAnonymous) {
     alert('A verified student account is required.');
     return;
   }
