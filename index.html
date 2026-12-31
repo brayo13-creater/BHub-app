@@ -88,12 +88,20 @@ input{width:100%;padding:14px;border:1px solid #cbd8ce;border-radius:9px;margin:
   </div>
 
   <div id="studentLearningResources" class="card hidden">
-    <h3>Learning Resources</h3>
-    <p>Lecture Notes</p>
-    <p>Past Examination Papers</p>
-    <p>Study Quizzes</p>
-    <p>Online Examinations</p>
-  </div>
+  <h3>Learning Resources</h3>
+
+  <button onclick="show('studentLectureNotes')">
+    Lecture Notes
+  </button>
+
+  <button onclick="show('studentPastPapers')">
+    Past Examination Papers
+  </button>
+
+  <button onclick="show('studentStudyQuizzes')">
+    Study Quizzes
+  </button>
+</div>
 
   <button onclick="window.studentSignOut()">
   Sign Out
@@ -142,6 +150,45 @@ input{width:100%;padding:14px;border:1px solid #cbd8ce;border-radius:9px;margin:
     Back to Student Dashboard
   </button>
 </section>
+  <section id="studentLectureNotes" class="card hidden">
+  <h2>Lecture Notes</h2>
+
+  <p>Access lecture notes for your registered programme.</p>
+
+  <div id="studentLectureNotesList">
+    <p>Lecture notes will appear here.</p>
+  </div>
+
+  <button onclick="show('student')">
+    Back to Student Dashboard
+  </button>
+  </section>
+  <section id="studentPastPapers" class="card hidden">
+  <h2>Past Examination Papers</h2>
+
+  <p>Access past examination papers for your registered programme.</p>
+
+  <div id="studentPastPapersList">
+    <p>Past examination papers will appear here.</p>
+  </div>
+
+  <button onclick="show('student')">
+    Back to Student Dashboard
+  </button>
+</section>
+  <section id="studentStudyQuizzes" class="card hidden">
+  <h2>Study Quizzes</h2>
+
+  <p>Test your understanding of your course units.</p>
+
+  <div id="studentStudyQuizzesList">
+    <p>Study quizzes will appear here.</p>
+  </div>
+
+  <button onclick="show('student')">
+    Back to Student Dashboard
+  </button>
+  </section>
   <section id="studentProgramme" class="card hidden">
   <h2>My Programme</h2>
 
