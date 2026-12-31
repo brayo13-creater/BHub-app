@@ -2,6 +2,8 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <link rel="manifest" href="/BHub-app/manifest.json">
+<meta name="theme-color" content="#087443">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#087443">
@@ -2552,5 +2554,20 @@ window.loadCourseUnits = async function() {
   }
 };
 </script>
+  
+  <script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function() {
+    navigator.serviceWorker.register('/BHub-app/service-worker.js')
+      .then(function() {
+        console.log('BHub service worker registered.');
+      })
+      .catch(function(error) {
+        console.error('Service worker registration failed:', error);
+      });
+  });
+}
+  </script>
+  
 </body>
 </html>
