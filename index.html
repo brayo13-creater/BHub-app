@@ -736,6 +736,7 @@ from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
 import {
   getAuth,
   signInWithEmailAndPassword,
+  createUserWithEmailAndPassword,
   signOut,
   RecaptchaVerifier,
   signInWithPhoneNumber,
@@ -770,6 +771,56 @@ const firebaseConfig = {
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 window.bhubAuth = auth;
+  
+window.registerStudent = async function() {
+  const email = document.getElementById('studentEmail').value.trim();
+  const password = document.getElementById('studentPassword').value;
+  const confirmPassword = document.getElementById('confirmStudentPassword').value;
+  const message = document.getElementById('studentLoginMessage');
+
+  if (!email || !password || !confirmPassword) {
+    message.textContent = 'Please fill in all fields.';
+    return;
+  }
+
+  if (password !== confirmPassword) {
+    message.textContent = 'Passwords do not match.';
+    return;
+  }
+
+  if (password.length < 6) {
+    message.textContent = 'Password must be at least 6 characters.';
+    return;
+  }
+
+  try {
+    await createUserWithEmailAndPassword(auth, email, password);
+    message.textContent = 'Registration successful. You can now continue to BHub.';
+    window.show('student');
+  } catch (error) {
+    message.textContent = 'Registration failed: ' + error.message;
+  }
+};
+
+window.loginStudent = async function() {
+  const email = document.getElementById('studentEmail').value.trim();
+  const password = document.getElementById('studentPassword').value;
+  const message = document.getElementById('studentLoginMessage');
+
+  if (!email || !password) {
+    message.textContent = 'Enter your email and password.';
+    return;
+  }
+
+  try {
+    await signInWithEmailAndPassword(auth, email, password);
+    message.textContent = 'Login successful.';
+    window.show('student');
+  } catch (error) {
+    message.textContent = 'Login failed: ' + error.message;
+  }
+};
+
 const db = getFirestore(app);
   window.loadStudentProfile = async function(user) {
   if (!user) return;
