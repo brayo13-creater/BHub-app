@@ -73,6 +73,9 @@ input{width:100%;padding:14px;border:1px solid #cbd8ce;border-radius:9px;margin:
   <section id="student" class="card hidden">
   <h2>Student Dashboard</h2>
     <button onclick="show('studentProfile')">My Profile</button>
+    <button onclick="show('studentProgramme')">
+  My Programme
+    </button>
 
   <div class="card">
     <h3>Subscription Status</h3>
@@ -139,21 +142,26 @@ input{width:100%;padding:14px;border:1px solid #cbd8ce;border-radius:9px;margin:
     Back to Student Dashboard
   </button>
 </section>
-  <h2>My Profile</h2>
+  <section id="studentProgramme" class="card hidden">
+  <h2>My Programme</h2>
 
   <div class="card">
-    <p><strong>Student Name:</strong></p>
-    <p id="profileStudentName">Not available</p>
-
-    <p><strong>Registration Number:</strong></p>
-    <p id="profileRegistrationNumber">Not available</p>
-
-    <p><strong>Phone Number:</strong></p>
-    <p id="profilePhoneNumber">Not available</p>
+    <h3>Academic Details</h3>
 
     <p><strong>Programme:</strong></p>
-    <p id="profileProgramme">Not available</p>
+    <p id="studentProgrammeName">Not assigned yet</p>
+
+    <p><strong>Year of Study:</strong></p>
+    <p id="studentProgrammeYear">Not assigned yet</p>
+
+    <p><strong>Semester:</strong></p>
+    <p id="studentProgrammeSemester">Not assigned yet</p>
+
+    <p><strong>Campus:</strong></p>
+    <p>KIU Western Campus</p>
   </div>
+
+  <p>Programme changes require administrator approval.</p>
 
   <button onclick="show('student')">
     Back to Student Dashboard
