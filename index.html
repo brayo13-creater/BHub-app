@@ -658,17 +658,7 @@ window.show = async function(id) {
     'studentStudyQuizzes'
   ];
 
-  const user = window.bhubAuth.currentUser;
-
-  const phoneVerified =
-    user &&
-    user.phoneNumber &&
-    user.providerData.some(
-      provider => provider.providerId === 'phone'
-    );
-
-  const developmentUser =
-    user && user.isAnonymous === true;
+  const user = window.bhubAuth?.currentUser || null;
 
   if (
     id === 'student' ||
@@ -676,7 +666,7 @@ window.show = async function(id) {
     protectedPages.includes(id)
   ) {
 
-    if (!phoneVerified && !developmentUser) {
+    if (!user) {
       id = 'studentLogin';
 
       const message =
@@ -689,28 +679,22 @@ window.show = async function(id) {
 
     } else if (protectedPages.includes(id)) {
 
-      if (developmentUser) {
-        alert('A verified student account is required.');
-        id = 'studentLogin';
+      try {
+        const studentRef = doc(db, 'students', user.uid);
+        const studentSnapshot = await getDoc(studentRef);
 
-      } else {
-        try {
-          const studentRef = doc(db, 'students', user.uid);
-          const studentSnapshot = await getDoc(studentRef);
-
-          if (
-            !studentSnapshot.exists() ||
-            studentSnapshot.data().subscriptionStatus !== 'active'
-          ) {
-            alert('Please activate your subscription first.');
-            id = 'subscription';
-          }
-
-        } catch (error) {
-          console.error('Subscription check failed:', error);
-          alert('Could not verify your subscription. Please try again.');
+        if (
+          !studentSnapshot.exists() ||
+          studentSnapshot.data().subscriptionStatus !== 'active'
+        ) {
+          alert('Please activate your subscription first.');
           id = 'subscription';
         }
+
+      } catch (error) {
+        console.error('Subscription check failed:', error);
+        alert('Could not verify your subscription. Please try again.');
+        id = 'subscription';
       }
     }
   }
@@ -728,6 +712,7 @@ window.show = async function(id) {
     alert('BHub could not find section: ' + id);
   }
 };
+
 </script>
 
 <script type="module">
