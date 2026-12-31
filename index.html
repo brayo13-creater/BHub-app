@@ -643,21 +643,31 @@ There is no public administrator registration. Students cannot create or promote
 </main>
 
 <script>
-window.show = function(id) {
+window.show = async function(id) {
 
-  if (id === 'student' || id === 'subscription') {
-    const user = window.bhubAuth.currentUser;
+  const protectedPages = [
+    'studentLectureNotes',
+    'studentPastPapers',
+    'studentStudyQuizzes'
+  ];
 
-    const phoneVerified =
-      user &&
-      user.phoneNumber &&
-      user.providerData.some(
-        provider => provider.providerId === 'phone'
-      );
+  const user = window.bhubAuth.currentUser;
 
-    const developmentUser =
-      user &&
-      user.isAnonymous === true;
+  const phoneVerified =
+    user &&
+    user.phoneNumber &&
+    user.providerData.some(
+      provider => provider.providerId === 'phone'
+    );
+
+  const developmentUser =
+    user && user.isAnonymous === true;
+
+  if (
+    id === 'student' ||
+    id === 'subscription' ||
+    protectedPages.includes(id)
+  ) {
 
     if (!phoneVerified && !developmentUser) {
       id = 'studentLogin';
@@ -668,6 +678,32 @@ window.show = function(id) {
       if (message) {
         message.textContent =
           'Please log in before accessing the student portal.';
+      }
+
+    } else if (protectedPages.includes(id)) {
+
+      if (developmentUser) {
+        alert('A verified student account is required.');
+        id = 'studentLogin';
+
+      } else {
+        try {
+          const studentRef = doc(db, 'students', user.uid);
+          const studentSnapshot = await getDoc(studentRef);
+
+          if (
+            !studentSnapshot.exists() ||
+            studentSnapshot.data().subscriptionStatus !== 'active'
+          ) {
+            alert('Please activate your subscription first.');
+            id = 'subscription';
+          }
+
+        } catch (error) {
+          console.error('Subscription check failed:', error);
+          alert('Could not verify your subscription. Please try again.');
+          id = 'subscription';
+        }
       }
     }
   }
