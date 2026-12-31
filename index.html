@@ -771,7 +771,6 @@ const firebaseConfig = {
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 window.bhubAuth = auth;
-  
 window.registerStudent = async function() {
   const email = document.getElementById('studentEmail').value.trim();
   const password = document.getElementById('studentPassword').value;
@@ -873,93 +872,6 @@ const db = getFirestore(app);
 };
   let studentConfirmationResult = null;
 let studentRecaptchaVerifier = null;
-
-window.sendStudentOTP = async function() {
-  const phone = document.getElementById('studentPhone').value.trim();
-  const message = document.getElementById('studentLoginMessage');
-
-  if (!phone.startsWith('+')) {
-    message.textContent = 'Enter your phone number with country code, e.g. +2567XXXXXXXX.';
-    return;
-  }
-
-  message.textContent = 'Preparing phone verification...';
-
-  try {
-    if (!studentRecaptchaVerifier) {
-      studentRecaptchaVerifier = new RecaptchaVerifier(
-        auth,
-        'recaptcha-container',
-        { size: 'normal' }
-      );
-    }
-
-    await studentRecaptchaVerifier.render();
-
-    studentConfirmationResult = await signInWithPhoneNumber(
-      auth,
-      phone,
-      studentRecaptchaVerifier
-    );
-
-    message.textContent = 'Verification code sent. Check your phone.';
-  } catch (error) {
-    console.error(error);
-    message.textContent = 'Could not send code: ' + error.message;
-
-    if (studentRecaptchaVerifier) {
-      studentRecaptchaVerifier.clear();
-      studentRecaptchaVerifier = null;
-    }
-  }
-};
-  window.studentDevelopmentLogin = async function() {
-  const message = document.getElementById('studentLoginMessage');
-
-  try {
-    message.textContent = 'Starting development session...';
-
-  await signInAnonymously(window.bhubAuth);
-
-    message.textContent = 'Development login successful.';
-
-    show('student');
-
-  } catch (error) {
-    console.error(error);
-    message.textContent =
-      'Development login failed: ' + error.message;
-  }
-};
-
-window.verifyStudentOTP = async function() {
-  const code = document.getElementById('studentOTP').value.trim();
-  const message = document.getElementById('studentLoginMessage');
-
-  if (!studentConfirmationResult) {
-    message.textContent = 'Request a verification code first.';
-    return;
-  }
-
-  if (!code) {
-    message.textContent = 'Enter the verification code.';
-    return;
-  }
-
-  try {
-    const result = await studentConfirmationResult.confirm(code);
-
-    message.textContent = 'Phone verified successfully.';
-
-    window.loadStudentProfile(result.user);
-
-    show('student');
-
-  } catch (error) {
-    console.error(error);
-    message.textContent = 'Verification failed: ' + error.message;
-  }
-};
   window.studentSignOut = async function() {
   try {
     await signOut(auth);
