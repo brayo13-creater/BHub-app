@@ -39,39 +39,44 @@ input{width:100%;padding:14px;border:1px solid #cbd8ce;border-radius:9px;margin:
 <p class="small">Administrator access is restricted to authorized accounts.</p>
 </section>
 
+
 <section id="studentLogin" class="card hidden">
-  <h2> BHub Student Login / Registration</h2>
+  <h2>BHub Student Login / Registration</h2>
 
-  <label>Student Phone Number</label>
+  <label>Student Email Address</label>
   <input
-    type="tel"
-    id="studentPhone"
-    placeholder="+2567XXXXXXXX"
+    type="email"
+    id="studentEmail"
+    placeholder="Enter your email address"
   >
 
-  <button onclick="window.sendStudentOTP()">
-    Send Verification Code
-  </button>
-  <div id="recaptcha-container"></div>
-
-  <label>Enter OTP Code</label>
+  <label>Create Password</label>
   <input
-    type="text"
-    id="studentOTP"
-    placeholder="Enter verification code"
+    type="password"
+    id="studentPassword"
+    placeholder="Create your password"
   >
 
-  <button onclick="window.verifyStudentOTP()">
-    Verify and Continue
+  <label>Confirm Password</label>
+  <input
+    type="password"
+    id="confirmStudentPassword"
+    placeholder="Confirm your password"
+  >
+
+  <button onclick="window.registerStudent()">
+    Register
   </button>
-  <button onclick="window.studentDevelopmentLogin()">
-  Temporary Development Login
+
+  <button onclick="window.loginStudent()">
+    Login
   </button>
 
   <p id="studentLoginMessage"></p>
 
   <button onclick="show('home')">Back</button>
 </section>
+
   <section id="student" class="card hidden">
   <h2>Student Dashboard</h2>
     <button onclick="show('studentProfile')">My Profile</button>
