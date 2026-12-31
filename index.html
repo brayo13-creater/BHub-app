@@ -728,6 +728,55 @@ const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 window.bhubAuth = auth;
 const db = getFirestore(app);
+  window.loadStudentProfile = async function(user) {
+  if (!user) return;
+
+  try {
+    const studentRef = doc(db, 'students', user.uid);
+    const studentSnapshot = await getDoc(studentRef);
+
+    if (!studentSnapshot.exists()) {
+      alert('Student record not found.');
+      return;
+    }
+
+    const student = studentSnapshot.data();
+
+    document.getElementById('profilePhoneNumber').textContent =
+      user.phoneNumber || 'Not available';
+
+    document.getElementById('profileStudentName').textContent =
+      student.fullName || 'Not assigned yet';
+
+    document.getElementById('profileRegistrationNumber').textContent =
+      student.registrationNumber || 'Not assigned yet';
+
+    document.getElementById('profileProgramme').textContent =
+      student.programme || 'Not assigned yet';
+
+    document.getElementById('profileYear').textContent =
+      student.year || 'Not assigned yet';
+
+    document.getElementById('profileSemester').textContent =
+      student.semester || 'Not assigned yet';
+
+    document.getElementById('profileAccountStatus').textContent =
+      student.accountStatus || 'Pending';
+
+    const status = document.getElementById('studentSubscriptionStatus');
+
+    if (status) {
+      status.textContent =
+        student.subscriptionStatus === 'active'
+          ? 'Your subscription is active.'
+          : 'Your subscription is not yet activated.';
+    }
+
+  } catch (error) {
+    console.error('Student profile error:', error);
+    alert('Could not load your student profile.');
+  }
+};
   let studentConfirmationResult = null;
 let studentRecaptchaVerifier = null;
 
