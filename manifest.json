@@ -1,6 +1,6 @@
 {
-  "name": "BHub - KIU Student Portal",
-  "short_name": "BHub",
+  "name": "BHub",
+"short_name": "BHub",
   "description": "KIU Western Campus Student Academic Portal",
   "start_url": "/BHub-app/",
   "scope": "/BHub-app/",
