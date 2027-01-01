@@ -2042,9 +2042,10 @@ const idToken = await user.getIdToken();
     const result = await response.json();
 
     if (!response.ok || !result.success) {
-      alert(result.error || 'Voucher activation failed.');
-      return;
-    }
+  console.error('Voucher server response:', result);
+  alert('Server response: ' + JSON.stringify(result));
+  return;
+}
 
     alert(result.message);
 
