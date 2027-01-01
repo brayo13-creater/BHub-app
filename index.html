@@ -861,21 +861,14 @@ let studentRecaptchaVerifier = null;
   try {
     await signOut(auth);
 
-    studentConfirmationResult = null;
-
-    if (studentRecaptchaVerifier) {
-      studentRecaptchaVerifier.clear();
-      studentRecaptchaVerifier = null;
-    }
-
-    document.getElementById('studentPhone').value = '';
-    document.getElementById('studentOTP').value = '';
+    document.getElementById('studentEmail').value = '';
+    document.getElementById('studentPassword').value = '';
     document.getElementById('studentLoginMessage').textContent = '';
 
-    show('home');
+    window.show('home');
 
   } catch (error) {
-    console.error(error);
+    console.error('Student sign out error:', error);
     alert('Sign out failed: ' + error.message);
   }
 };
