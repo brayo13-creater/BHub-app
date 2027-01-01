@@ -2039,7 +2039,9 @@ const idToken = await user.getIdToken();
   }
 );
 
-    const result = await response.json();
+    const responseText = await response.text();
+console.log('Voucher raw response:', responseText);
+const result = JSON.parse(responseText);
 
     if (!response.ok || !result.success) {
   console.error('Voucher server response:', result);
